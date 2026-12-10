@@ -99,6 +99,43 @@
       </div>`).join("");
   }
 
+  /* ---- расписание агентов + кнопка обновления ---- */
+  let WORKER = "https://mastol-pult.netlify.app/api/push";
+  fetch("push_config.json").then(r => r.ok ? r.json() : null).then(c => {
+    if (c && c.worker_url) WORKER = c.worker_url;
+  }).catch(() => {});
+
+  function renderSchedule() {
+    const box = $("schedule");
+    if (!box) return;
+    box.innerHTML = (MANIFEST.schedule || []).map(s => `
+      <div class="cline srow">
+        <span class="s-ico">${s.icon}</span>
+        <span class="s-name">${s.name}</span>
+        <span class="s-when">${s.when}</span>
+        <span class="s-last">${s.last ? "обновлён " + s.last.split("-").reverse().join(".") : "ещё не запускался"}</span>
+        ${s.runnable ? `<button class="runbtn" data-a="${s.id}" title="Поставить обновление в очередь">⟳</button>` : ""}
+      </div>`).join("");
+  }
+
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest(".runbtn");
+    if (!b || b.disabled) return;
+    b.disabled = true; b.textContent = "⏳";
+    try {
+      const r = await fetch(WORKER + "/run", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agent: b.dataset.a })
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      b.textContent = "✓";
+      showToast("В очереди: агент обновит данные в течение часа");
+    } catch (err) {
+      b.disabled = false; b.textContent = "⟳";
+      showToast("Не удалось поставить в очередь: " + err.message);
+    }
+  });
+
   /* ---- карточки отчётов ---- */
   function deltaHtml(k) {
     if (k.delta === undefined || k.delta === null) return "";
@@ -172,7 +209,7 @@
     }));
   }
 
-  function renderAll() { renderHero(); renderAgents(); render(); renderConsole(); }
+  function renderAll() { renderHero(); renderAgents(); render(); renderConsole(); renderSchedule(); }
 
   function snapshotKpis() {
     const snap = {};

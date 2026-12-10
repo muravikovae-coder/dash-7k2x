@@ -1,5 +1,5 @@
 {
- "generated_at": "11.12.2026 04:04",
+ "generated_at": "11.12.2026 04:17",
  "daily": [
   {
    "id": "profit_yday",
@@ -878,5 +878,119 @@
  ],
  "tasks_today": 612,
  "agents_active": 10,
+ "schedule": [
+  {
+   "id": "profit_yday",
+   "icon": "💰",
+   "name": "Прибыль за вчера",
+   "when": "ежедневно 7:30",
+   "last": "2026-12-10",
+   "runnable": true
+  },
+  {
+   "id": "ads_ozon",
+   "icon": "🎯",
+   "name": "Аудит рекламы Ozon",
+   "when": "ежедневно 7:40",
+   "last": "2026-12-10",
+   "runnable": true
+  },
+  {
+   "id": "stocks",
+   "icon": "📦",
+   "name": "Остатки",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-09",
+   "runnable": true
+  },
+  {
+   "id": "ads",
+   "icon": "🚨",
+   "name": "Аудит рекламы WB",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-08",
+   "runnable": true
+  },
+  {
+   "id": "dynamics",
+   "icon": "📉",
+   "name": "Аналитик продаж",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-11",
+   "runnable": true
+  },
+  {
+   "id": "gabarity",
+   "icon": "📏",
+   "name": "Габариты WB",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-08",
+   "runnable": true
+  },
+  {
+   "id": "lost",
+   "icon": "🧺",
+   "name": "Потеряшки",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-08",
+   "runnable": true
+  },
+  {
+   "id": "competitors",
+   "icon": "🕵️",
+   "name": "Конкурентка",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-08",
+   "runnable": true
+  },
+  {
+   "id": "reviews",
+   "icon": "💬",
+   "name": "Отзывы",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-09",
+   "runnable": true
+  },
+  {
+   "id": "director",
+   "icon": "🎬",
+   "name": "Директор",
+   "when": "ежедневно 8:00",
+   "last": "2026-12-09",
+   "runnable": true
+  },
+  {
+   "id": "rnp",
+   "icon": "📈",
+   "name": "РНП по артикулам",
+   "when": "ежедневно 8:05",
+   "last": "2026-12-11",
+   "runnable": true
+  },
+  {
+   "id": "logistics",
+   "icon": "🚚",
+   "name": "Логист (план поставки)",
+   "when": "понедельник 8:00",
+   "last": "2026-12-08",
+   "runnable": true
+  },
+  {
+   "id": "sverka",
+   "icon": "📝",
+   "name": "Сверка акта WB",
+   "when": "3-е число 8:10",
+   "last": "2026-12-10",
+   "runnable": true
+  },
+  {
+   "id": "price",
+   "icon": "🏷",
+   "name": "Сторож цен (Ozon)",
+   "when": "вне расписания центра",
+   "last": null,
+   "runnable": false
+  }
+ ],
  "warnings": []
 }

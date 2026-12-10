@@ -195,11 +195,18 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 4px 1
   .sidebar{position:static}
 }
 @media(max-width:640px){
-  .wrap{padding:10px 10px 40px}
+  .wrap{padding:10px 10px 86px}
   .hero{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .head-right{margin-left:0;width:100%}
 }
+
+/* нижняя панель вкладок (мобильная) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0a1230;border-top:1px solid var(--panel-br);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{flex:1;text-align:center;padding:9px 0 8px;text-decoration:none;color:var(--mut);font-size:11.5px}
+.tabbar a .ic{display:block;font-size:20px;margin-bottom:2px}
+.tabbar a.on{color:var(--cyan);font-weight:700}
+@media(min-width:700px){.tabbar{display:none}}
 </style>
 </head>
 <body>
@@ -267,6 +274,12 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 4px 1
 </div>
 
 <div class="toast" id="toast"></div>
+<nav class="tabbar">
+<a href="index.html" class="on"><span class="ic">🤖</span>Центр</a>
+<a href="pult.html"><span class="ic">📊</span>Пульт</a>
+<a href="rnp.html"><span class="ic">📈</span>РНП</a>
+<a href="reports.html"><span class="ic">📄</span>Отчёты</a>
+</nav>
 <script src="app.js"></script>
 </body>
 </html>

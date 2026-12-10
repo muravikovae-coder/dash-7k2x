@@ -1,0 +1,92 @@
+<!doctype html><html lang=ru><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Логист Ozon — план догруза по кластерам (прототип)</title><style>
+body{background:#131722;color:#e6e9f0;font:15px/1.5 system-ui;margin:0;padding:24px}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:18px;margin:26px 0 10px}
+.mut{color:#8a91a5;font-size:13px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.k{background:#1c2230;border-radius:12px;padding:14px 18px;min-width:150px}
+.k b{display:block;font-size:24px;margin-top:2px}
+table{border-collapse:collapse;width:100%;background:#1c2230;border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid #2a3145;text-align:left;font-size:13px;vertical-align:top}
+th{background:#232a3c;color:#aab3c8;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.ship td{background:#16281c} tr.muted td{color:#7a8197}
+td.act{max-width:320px} .warn{background:#3a2a16;border-radius:10px;padding:10px 14px;margin:12px 0}
+.btn{display:inline-block;background:#3b82f6;color:#fff;border:0;border-radius:10px;padding:12px 22px;
+font-size:16px;font-weight:600;cursor:pointer;margin:10px 0}
+tr.filters input{width:100%;box-sizing:border-box;background:#131722;color:#e6e9f0;border:1px solid #3a4358;
+border-radius:6px;padding:4px 6px;font-size:12px}
+tr.filters td{padding:4px 6px}
+</style></head><body>
+<h1>Логист · План догруза Ozon на 30 дней по кластерам</h1>
+<div class=mut>Данные Ozon на 2026-12-08 · норматив 30+10 дней (приёмка Ozon) ·
+темп = выкупы/30 · отгрузка одной поставкой в ближайший РЦ. Только чтение.</div>
+<div class=kpis>
+<div class=k>Артикулов Ozon<b>19</b></div>
+<div class=k>Требуется догрузить<b>289 шт</b></div>
+<div class=k>Кластеров в плане<b>10</b></div>
+<div class=k>Сигналов «Китай»<b style="color:#ff9d6b">9</b></div>
+</div>
+<p class=mut>Выгрузка для поставки — отдельным Excel-файлом рядом с отчётом
+(поставка_ozon_план_ГГГГ-ММ-ДД.xlsx): артикул, кластер, количество.</p>
+<div class=warn>Разбивка по кластерам — по ФАКТУ продаж за 30 дней из отправлений FBO
+(api /v3/posting/fbo/list, регион доставки → кластер; данные на 2026-12-08 19:48:56).
+Если по артикулу продаж за 30 дней нет — разбивка пропорционально текущим остаткам (пометка в JSON).
+Не распознаны регионы: (город пустой) (113), Сосенское (2), Бугры (2), Бобров (2), Егорьевск (2), Бахчисарай (2), Лобня (2), Балаково (2).
+Свои остатки по размерным артикулам
+(боди, халаты) в таблице FF агрегированы по модели — показаны справочно «(модель всего N)», в расчёт источника
+отгрузки не берутся, чтобы не задваивать размеры.</div>
+<h2>Сводка по кластерам (к чему готовить заявки)</h2>
+<table style="max-width:480px"><tr><th>Кластер</th><th class=n>Шт</th></tr><tr><td>Москва, МО и ДВ</td><td class=n>59</td></tr><tr><td>Юг</td><td class=n>31</td></tr><tr><td>Кавказ</td><td class=n>26</td></tr><tr><td>Поволжье</td><td class=n>27</td></tr><tr><td>Центр</td><td class=n>12</td></tr><tr><td>СПб и Северо-Запад</td><td class=n>58</td></tr><tr><td>Урал</td><td class=n>28</td></tr><tr><td>Сибирь</td><td class=n>42</td></tr><tr><td>Калининград</td><td class=n>5</td></tr><tr><td>Беларусь</td><td class=n>1</td></tr></table>
+<h2>Ваша текущая заявка (лист «поставка OZ»)</h2>
+<table style="max-width:640px"><tr><th>Кластер</th><th>Артикул</th><th class=n>Шт</th></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Черный</td><td class=n>14</td></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Хаки</td><td class=n>11</td></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Оранжевый</td><td class=n>3</td></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Белый</td><td class=n>2</td></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Светлый Леопард</td><td class=n>2</td></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Бежевый квадрат</td><td class=n>2</td></tr><tr><td>Москва, МО и Дальние регионы</td><td>Слинг Леопард</td><td class=n>1</td></tr><tr><td>Невинномысск</td><td>Слинг Черный</td><td class=n>13</td></tr><tr><td>Невинномысск</td><td>Слинг Белый</td><td class=n>3</td></tr><tr><td>Невинномысск</td><td>Слинг Хаки</td><td class=n>1</td></tr><tr><td>Казань</td><td>Слинг Серый</td><td class=n>4</td></tr><tr><td>Казань</td><td>Слинг Черный</td><td class=n>3</td></tr><tr><td>Казань</td><td>Слинг Хаки</td><td class=n>2</td></tr><tr><td>Казань</td><td>Слинг Светлый Леопард</td><td class=n>2</td></tr><tr><td>Казань</td><td>Слинг Серый Леопард</td><td class=n>2</td></tr><tr><td>Казань</td><td>Слинг Леопард</td><td class=n>1</td></tr><tr><td>Казань</td><td>Слинг Белый</td><td class=n>1</td></tr><tr><td>Екатеринбург</td><td>Слинг Черный</td><td class=n>3</td></tr><tr><td>Екатеринбург</td><td>Слинг Белый</td><td class=n>2</td></tr><tr><td>Екатеринбург</td><td>Слинг Серый</td><td class=n>2</td></tr><tr><td>Екатеринбург</td><td>Слинг Хаки</td><td class=n>1</td></tr><tr><td>Екатеринбург</td><td>Слинг Серый Леопард</td><td class=n>1</td></tr><tr><td>Новосибирск</td><td>Слинг Серый</td><td class=n>4</td></tr><tr><td>Новосибирск</td><td>Слинг Бежевый квадрат</td><td class=n>2</td></tr><tr><td>Новосибирск</td><td>Слинг Белый</td><td class=n>1</td></tr><tr><td>Новосибирск</td><td>Слинг Светлый Леопард</td><td class=n>1</td></tr></table>
+<h2>По артикулам</h2>
+<table><tr><th>Артикул</th><th class=n>Остаток Ozon</th><th class=n>Дней до нуля</th>
+<th class=n>Выкуп 30д</th><th class=n>Темп/день</th><th class=n>Нужно на 40д</th>
+<th>Свои ФФ МСК</th><th class=n>Грузить</th><th>Разбивка по кластерам</th>
+<th class=n>Прибыль/шт</th><th>Вердикт</th><th>Решение</th></tr><tr class="ship"><td>Боди Бежевый S</td><td class=n>3</td><td class=n>4</td><td class=n>20</td><td class=n>0.67</td><td class=n>27</td><td>0</td><td class=n>24</td><td>Москва, МО и ДВ: 5; Кавказ: 8; Поволжье: 3; СПб и Северо-Запад: 5; Сибирь: 3</td><td class=n>1 118</td><td>🟠 догруз</td><td class=act>📦 Грузить 24 шт (⚠️ нет своих 24) в ближайший РЦ · 🏭 Китай ~64 шт</td></tr><tr class="ship"><td>Слинг Оранжевый</td><td class=n>8</td><td class=n>27</td><td class=n>9</td><td class=n>0.30</td><td class=n>12</td><td>371</td><td class=n>4</td><td>Поволжье: 1; СПб и Северо-Запад: 2; Урал: 1</td><td class=n>989</td><td>🟢 Кормит</td><td class=act>📦 Грузить 4 шт (ФФ МСК 4) в ближайший РЦ</td></tr><tr class="ship"><td>Слинг Черный</td><td class=n>97</td><td class=n>31</td><td class=n>94</td><td class=n>3.13</td><td class=n>126</td><td>156</td><td class=n>29</td><td>Москва, МО и ДВ: 9; Юг: 5; Кавказ: 5; Поволжье: 2; Центр: 1; СПб и Северо-Запад: 3; Урал: 1; Сибирь: 2; Беларусь: 1</td><td class=n>479</td><td>🟠 ДРР высокий</td><td class=act>📦 Грузить 29 шт (ФФ МСК 29) в ближайший РЦ</td></tr><tr class="ship"><td>Боди Черный M</td><td class=n>4</td><td class=n>5</td><td class=n>26</td><td class=n>0.87</td><td class=n>35</td><td>0</td><td class=n>31</td><td>Москва, МО и ДВ: 10; Кавказ: 6; Поволжье: 6; Урал: 3; Сибирь: 6</td><td class=n>448</td><td>🟠 догруз</td><td class=act>📦 Грузить 31 шт (⚠️ нет своих 31) в ближайший РЦ · 🏭 Китай ~83 шт</td></tr><tr class="ship"><td>Слинг Белый</td><td class=n>34</td><td class=n>26</td><td class=n>40</td><td class=n>1.33</td><td class=n>54</td><td>1 218</td><td class=n>20</td><td>Москва, МО и ДВ: 7; Юг: 3; Кавказ: 1; Центр: 1; СПб и Северо-Запад: 2; Урал: 3; Сибирь: 3</td><td class=n>439</td><td>🟠 ДРР высокий</td><td class=act>📦 Грузить 20 шт (ФФ МСК 20) в ближайший РЦ</td></tr><tr class="ship"><td>Боди Черный XXL</td><td class=n>20</td><td class=n>12</td><td class=n>52</td><td class=n>1.73</td><td class=n>70</td><td>0</td><td class=n>50</td><td>Москва, МО и ДВ: 13; Юг: 8; СПб и Северо-Запад: 13; Урал: 4; Сибирь: 8; Калининград: 4</td><td class=n>−7 083</td><td>🔴 Тянет вниз</td><td class=act>📦 Грузить 50 шт (⚠️ нет своих 50) в ближайший РЦ · 🏭 Китай ~154 шт</td></tr><tr class="ship"><td>Боди Черный L</td><td class=n>2</td><td class=n>1</td><td class=n>53</td><td class=n>1.77</td><td class=n>71</td><td>0</td><td class=n>69</td><td>Москва, МО и ДВ: 11; Юг: 6; Кавказ: 6; Поволжье: 11; Центр: 6; СПб и Северо-Запад: 17; Урал: 12</td><td class=n>0</td><td>🔴 Тянет вниз</td><td class=act>📦 Грузить 69 шт (⚠️ нет своих 69) в ближайший РЦ · 🏭 Китай ~175 шт</td></tr><tr class="ship"><td>Боди Бежевый XXL</td><td class=n>1</td><td class=n>1</td><td class=n>21</td><td class=n>0.70</td><td class=n>28</td><td>0</td><td class=n>27</td><td>Юг: 9; СПб и Северо-Запад: 9; Сибирь: 9</td><td class=n>0</td><td>🔴 Тянет вниз</td><td class=act>📦 Грузить 27 шт (⚠️ нет своих 27) в ближайший РЦ · 🏭 Китай ~69 шт</td></tr><tr class="ship"><td>Боди Черный XL</td><td class=n>21</td><td class=n>15</td><td class=n>41</td><td class=n>1.37</td><td class=n>55</td><td>0</td><td class=n>34</td><td>Москва, МО и ДВ: 4; Поволжье: 4; Центр: 4; СПб и Северо-Запад: 7; Урал: 4; Сибирь: 11</td><td class=n>0</td><td>🔴 Тянет вниз</td><td class=act>📦 Грузить 34 шт (⚠️ нет своих 34) в ближайший РЦ · 🏭 Китай ~116 шт</td></tr><tr class="ship"><td>Боди Бежевый M</td><td class=n>1</td><td class=n>30</td><td class=n>1</td><td class=n>0.03</td><td class=n>2</td><td>0</td><td class=n>1</td><td>Калининград: 1</td><td class=n>—</td><td></td><td class=act>📦 Грузить 1 шт (⚠️ нет своих 1) в ближайший РЦ · 🏭 Китай ~3 шт</td></tr><tr class=""><td>Слинг Леопард</td><td class=n>72</td><td class=n>57</td><td class=n>38</td><td class=n>1.27</td><td class=n>51</td><td>270</td><td class=n>—</td><td>—</td><td class=n>973</td><td>🟢 Кормит</td><td class=act>✅ Покрывает 30+10 дней</td></tr><tr class=""><td>Слинг Бежевый</td><td class=n>88</td><td class=n>42</td><td class=n>63</td><td class=n>2.10</td><td class=n>84</td><td>60</td><td class=n>—</td><td>—</td><td class=n>561</td><td>🟠 ДРР высокий</td><td class=act>✅ Покрывает 30+10 дней · 🏭 Китай ~62 шт</td></tr><tr class=""><td>Слинг Серый Леопард</td><td class=n>72</td><td class=n>58</td><td class=n>37</td><td class=n>1.23</td><td class=n>50</td><td>487</td><td class=n>—</td><td>—</td><td class=n>410</td><td>🟠 ДРР высокий</td><td class=act>✅ Покрывает 30+10 дней</td></tr><tr class=""><td>Слинг Хаки</td><td class=n>77</td><td class=n>49</td><td class=n>47</td><td class=n>1.57</td><td class=n>63</td><td>236</td><td class=n>—</td><td>—</td><td class=n>254</td><td>🟠 ДРР высокий</td><td class=act>✅ Покрывает 30+10 дней</td></tr><tr class=""><td>Слинг Серый</td><td class=n>70</td><td class=n>41</td><td class=n>51</td><td class=n>1.70</td><td class=n>68</td><td>232</td><td class=n>—</td><td>—</td><td class=n>42</td><td>🟠 ДРР высокий, маржа &lt;10%</td><td class=act>✅ Покрывает 30+10 дней</td></tr><tr class="muted"><td>Слинг Светлый Леопард</td><td class=n>11</td><td class=n>37</td><td class=n>9</td><td class=n>0.30</td><td class=n>12</td><td>163</td><td class=n>1</td><td>—</td><td class=n>0</td><td>🔴 Тянет вниз</td><td class=act>⛔ Вывод из оборота — не грузить</td></tr><tr class="muted"><td>Боди Черный S</td><td class=n>27</td><td class=n>81</td><td class=n>10</td><td class=n>0.33</td><td class=n>14</td><td>0</td><td class=n>—</td><td>—</td><td class=n>0</td><td>🔴 Тянет вниз</td><td class=act>🧊 Запас 81 дн — не грузить · 🏭 Китай ~7 шт</td></tr><tr class="muted"><td>Слинг Белый Леопард</td><td class=n>5</td><td class=n>150</td><td class=n>1</td><td class=n>0.03</td><td class=n>2</td><td>103</td><td class=n>—</td><td>—</td><td class=n>—</td><td></td><td class=act>⛔ Вывод из оборота — не грузить</td></tr><tr class="muted"><td>Слинг Бежевый квадрат</td><td class=n>60</td><td class=n>150</td><td class=n>12</td><td class=n>0.40</td><td class=n>16</td><td>130</td><td class=n>—</td><td>—</td><td class=n>0</td><td>🔴 Тянет вниз</td><td class=act>🧊 Запас 150 дн — не грузить</td></tr></table>
+<h2>Вне таблицы FF — только вердикты (12)</h2><p class=mut>Этих артикулов нет в таблице «Остатки Товара на складе» — догруз для них не рассчитывается. Если остатки есть — внесите в таблицу.</p><table><tr><th>Артикул</th><th class=n>Остаток Ozon</th><th class=n>Дней до нуля</th><th class=n>Выкуп 30д</th><th class=n>Прибыль/шт</th><th>Вердикт</th></tr><tr class="muted"><td>ХалатРадуга130</td><td class=n>25</td><td class=n>17</td><td class=n>45</td><td class=n>575</td><td>🟢 Кормит</td></tr><tr class="muted"><td>ХалатРадуга120</td><td class=n>7</td><td class=n>4</td><td class=n>52</td><td class=n>−336</td><td>🔴 Тянет вниз</td></tr><tr class="muted"><td>ЗвездыХром10</td><td class=n>1</td><td class=n>30</td><td class=n>1</td><td class=n>—</td><td></td></tr><tr class="muted"><td>Звезды Черные 10</td><td class=n>2</td><td class=n>30</td><td class=n>2</td><td class=n>0</td><td>🔴 Тянет вниз</td></tr><tr class="muted"><td>Штатив 180см</td><td class=n>2</td><td class=n>30</td><td class=n>2</td><td class=n>—</td><td></td></tr><tr class="muted"><td>ХалатФиолетовый130</td><td class=n>103</td><td class=n>74</td><td class=n>42</td><td class=n>755</td><td>🟢 Кормит</td></tr><tr class="muted"><td>ХалатФиолетовый120</td><td class=n>102</td><td class=n>48</td><td class=n>64</td><td class=n>360</td><td>🟠 ДРР высокий</td></tr><tr class="muted"><td>РезинкиТканьМ8</td><td class=n>1</td><td class=n>—</td><td class=n>0</td><td class=n>—</td><td></td></tr><tr class="muted"><td>Халат Единорог фиолетовый 110</td><td class=n>12</td><td class=n>—</td><td class=n>0</td><td class=n>—</td><td></td></tr><tr class="muted"><td>Халат Единорог яркая радуга 130</td><td class=n>1</td><td class=n>—</td><td class=n>0</td><td class=n>—</td><td></td></tr><tr class="muted"><td>Халат Единорог синяя радуга 120</td><td class=n>1</td><td class=n>—</td><td class=n>0</td><td class=n>—</td><td></td></tr><tr class="muted"><td>Слинг Белый 2.0</td><td class=n>1</td><td class=n>—</td><td class=n>0</td><td class=n>—</td><td></td></tr></table>
+
+<script>
+function _af(input){
+  var t=input.closest("table");
+  var inputs=t.querySelectorAll("tr.filters input");
+  var rows=t.querySelectorAll("tr");
+  for(var r=0;r<rows.length;r++){
+    var row=rows[r];
+    if(row.querySelector("th")||row.classList.contains("filters"))continue;
+    var show=true;
+    for(var i=0;i<inputs.length;i++){
+      var v=inputs[i].value.trim().toLowerCase(); if(!v)continue;
+      var cell=row.children[i]; if(!cell){show=false;break;}
+      var txt=cell.textContent.toLowerCase();
+      var m=v.match(/^([<>]=?)\s*(-?[\d.,]+)$/);
+      if(m){
+        var num=parseFloat(txt.replace(/\u2212/g,"-").replace(/[^0-9,\.\-]/g,"").replace(",","."));
+        var val=parseFloat(m[2].replace(",","."));
+        if(isNaN(num)){show=false;break;}
+        if(m[1]===">"&&!(num>val)){show=false;break;}
+        if(m[1]===">="&&!(num>=val)){show=false;break;}
+        if(m[1]==="<"&&!(num<val)){show=false;break;}
+        if(m[1]==="<="&&!(num<=val)){show=false;break;}
+      } else if(txt.indexOf(v)===-1){show=false;break;}
+    }
+    row.style.display=show?"":"none";
+  }
+}
+document.querySelectorAll("table").forEach(function(t){
+  var hr=t.querySelector("tr");
+  if(!hr||!hr.querySelector("th"))return;
+  var fr=document.createElement("tr"); fr.className="filters";
+  for(var i=0;i<hr.children.length;i++){
+    var td=document.createElement("td");
+    var inp=document.createElement("input");
+    inp.placeholder="фильтр"; inp.setAttribute("oninput","_af(this)");
+    td.appendChild(inp); fr.appendChild(td);
+  }
+  hr.parentNode.insertBefore(fr,hr.nextSibling);
+});
+</script>
+<p class=mut>Сгенерировано 08.12.2026 21:25 · logist_ff_ozon.py · чтение-only</p>
+</body></html>

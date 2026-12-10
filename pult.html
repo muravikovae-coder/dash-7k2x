@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d5c3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Пульт собственника · МАСТОЛ</title>
+<!-- v3: мобильная PWA-версия, переключение площадок, задачи и юнит-экономика -->
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#18251c;--mut:#6b7a6f;--green:#1d5c3d;--green2:#2b7a4f;--dark:#16221a;--red:#c0392b;--amber:#b8860b}
+*{margin:0;box-sizing:border-box;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:28px 16px 60px}
+.wrap{max-width:1180px;margin:auto}
+h1{font-size:34px;letter-spacing:-.5px}
+.sub{color:var(--mut);margin:4px 0 18px}
+.chips{display:inline-flex;gap:8px;float:right}
+.chip{padding:8px 16px;border-radius:22px;border:1px solid #d8ded9;background:#fff;font-size:14px;cursor:pointer;user-select:none}
+.chip:hover{border-color:var(--green2)}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.task{cursor:pointer}
+.task .chev{color:var(--mut);font-size:12px;transition:transform .15s}
+.task.open .chev{transform:rotate(90deg)}
+.tdetail{display:none;background:#f7f9f6;border:1px solid #e4e9e4;border-radius:12px;padding:14px 16px;margin:-4px 0 12px;font-size:14px}
+.tdetail.show{display:block}
+.tdetail ol{margin:8px 0 0 18px;padding:0}
+.tdetail li{margin:4px 0}
+.econ{display:none;background:#f7f9f6;font-size:13.5px}
+.econ.show{display:table-row}
+.econ td{padding:12px 14px !important;border-bottom:1px solid #eef1ee}
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
+.egrid div b{display:block;font-size:15px}
+tr.trow{cursor:pointer}
+tr.trow:hover td{background:#f2f6f2}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.grid{display:grid;gap:14px}
+.kpi{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border-radius:18px;padding:20px 22px;border:1px solid #e4e9e4}
+.card.hero{background:linear-gradient(135deg,#1d5c3d,#2b7a4f);color:#fff}
+.lbl{font-size:13px;color:var(--mut)}
+.hero .lbl{color:#cdebd8}
+.big{font-size:40px;font-weight:800;letter-spacing:-1px;margin:6px 0}
+.note{font-size:13px;color:var(--mut)}
+.hero .note{color:#cdebd8}
+.up{color:var(--green2)} .down{color:var(--red)}
+.spark{margin-top:10px}
+.brief{background:var(--dark);color:#e8f2ea;border-radius:18px;padding:22px 24px}
+.brief .t{font-size:13px;color:#9fd3b1;margin-bottom:10px}
+.brief p{margin:4px 0;font-size:15px;line-height:1.45}
+.brief .stats{display:flex;gap:36px;margin-top:16px}
+.brief .num{font-size:26px;font-weight:800;color:#8fd6a8}
+h2{font-size:22px;margin:26px 0 12px}
+.row2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.task{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e4e9e4;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.task .who{font-size:12px;color:#fff;background:#7a5bd6;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.task .tx{flex:1;font-size:14.5px}
+.task .sum{font-weight:700;white-space:nowrap}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-size:13px;cursor:pointer}
+.ok{background:var(--green);color:#fff}
+.later{background:#eef1ee;color:var(--ink)}
+.agent{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #edf0ed;font-size:14px}
+.st-ok{color:var(--green2)}.st-warn{color:var(--amber)}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.fstep{background:#fff;border:1px solid #e4e9e4;border-radius:14px;padding:16px 8px}
+.fstep .v{font-size:24px;font-weight:800}
+.fstep .c{color:var(--green2);font-size:13px;font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.bar .l{width:150px;color:var(--mut)}
+.bar .b{height:14px;border-radius:7px;background:#d9e2dc;flex:none}
+.bar.good .b{background:var(--green2)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:8px 6px;border-bottom:1px solid #eef1ee}
+.tbl .r{text-align:right;font-weight:700}
+.neg{color:var(--red)}
+.warnbox{background:#fff8e6;border:1px solid #f0dfae;color:#7a5b00;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:14px}
+@media(max-width:900px){.kpi{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.funnel{grid-template-columns:1fr 1fr}}
+/* ---- мобильная версия (телефон) ---- */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .chips{float:none;margin-left:auto}
+.rep-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d8ded9;border-radius:22px;padding:8px 16px;font-size:14px;color:var(--ink);text-decoration:none}
+.rep-link:hover{border-color:var(--green2)}
+@media(max-width:640px){
+  body{padding:14px 10px 70px}
+  h1{font-size:24px;letter-spacing:-.3px;margin:0}
+  h2{font-size:18px;margin:22px 0 10px}
+  .topbar{position:sticky;top:0;z-index:50;background:var(--bg);padding:8px 0 10px;margin:-14px -10px 4px;padding-left:10px;padding-right:10px;border-bottom:1px solid #e4e9e4}
+  .topbar .chips{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:2px}
+  .chip{padding:10px 18px;font-size:15px;white-space:nowrap}
+  .rep-link{padding:10px 16px;font-size:15px;white-space:nowrap}
+  .sub{font-size:12.5px;margin:2px 0 12px}
+  .kpi{grid-template-columns:1fr 1fr;gap:10px}
+  .card{border-radius:14px;padding:14px 14px}
+  .big{font-size:27px;margin:4px 0}
+  .hero{grid-column:1 / -1}
+  .brief{padding:16px;border-radius:14px}
+  .brief p{font-size:14px}
+  .brief .stats{gap:20px;flex-wrap:wrap}
+  .brief .num{font-size:21px}
+  .task{flex-wrap:wrap;gap:8px;padding:14px}
+  .task .tx{flex-basis:100%;font-size:15px;line-height:1.35}
+  .task .sum{font-size:16px}
+  .btn{padding:12px 18px;font-size:15px;border-radius:12px}
+  .funnel{grid-template-columns:1fr 1fr;gap:8px}
+  .fstep{padding:12px 6px}.fstep .v{font-size:19px}
+  .bar .l{width:110px;flex:none;font-size:12.5px}
+  .tbl{font-size:13.5px}
+  .egrid{grid-template-columns:1fr 1fr}
+  .tdetail{font-size:13.5px}
+}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid #e4e9e4;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{flex:1;text-align:center;padding:9px 0 8px;text-decoration:none;color:var(--mut);font-size:11.5px}
+.tabbar a .ic{display:block;font-size:20px;margin-bottom:2px}
+.tabbar a.on{color:var(--green);font-weight:700}
+@media(min-width:700px){.tabbar{display:none}}
+</style></head><body><div class="wrap">
+<div class="topbar">
+<h1>Пульт собственника</h1>
+<button class="rep-link" id="push-btn" style="display:none;cursor:pointer" onclick="enablePush()">🔔 Уведомления</button>
+<a class="rep-link" href="reports.html">📄 Отчёты</a>
+<div class="chips">
+<span class="chip on" data-plat="all" onclick="setPlat('all')">Все площадки</span>
+<span class="chip" data-plat="wb" onclick="setPlat('wb')"><i class="dot" style="background:#7a5bd6"></i>Wildberries</span>
+<span class="chip" data-plat="oz" onclick="setPlat('oz')"><i class="dot" style="background:#3d7bf7"></i>Ozon</span>
+</div>
+</div>
+<div class="sub" id="period"></div>
+
+<div class="grid kpi">
+  <div class="card hero"><div class="lbl" id="k-profit-l"></div><div class="big" id="k-profit"></div><div class="note" id="k-profit-n"></div><div class="spark" id="spark"></div></div>
+  <div class="card"><div class="lbl" id="k-orders-l"></div><div class="big" id="k-orders"></div><div class="note" id="k-orders-n"></div></div>
+  <div class="card"><div class="lbl" id="k-buyout-l"></div><div class="big" id="k-buyout"></div><div class="note" id="k-buyout-n"></div></div>
+  <div class="card"><div class="lbl" id="k-drr-l"></div><div class="big" id="k-drr"></div><div class="note" id="k-drr-n"></div></div>
+  <div class="card"><div class="lbl" id="k-check-l"></div><div class="big" id="k-check"></div><div class="note" id="k-check-n"></div></div>
+  <div class="card"><div class="lbl" id="k-cov-l"></div><div class="big" id="k-cov"></div><div class="note" id="k-cov-n"></div></div>
+</div>
+
+<h2>Операционный директор · брифинг</h2>
+<div class="brief"><div class="t">МАСТОЛ · обновлено <span id="gen"></span></div><div id="brief"></div>
+<div class="stats"><div><div class="num" id="b-tasks"></div><div>ждут решения</div></div>
+<div><div class="num" id="b-agents"></div><div>агентов активно</div></div>
+<div><div class="num" id="b-approved">+0 ₽</div><div>эффект одобренных решений</div></div></div></div>
+
+<div class="row2" style="margin-top:26px">
+<div><h2 style="margin-top:0">Ждут твоего решения</h2><div id="tasks"></div></div>
+<div><h2 style="margin-top:0">Агенты сейчас</h2><div class="card" id="agents"></div>
+<div class="warnbox" id="warns"></div></div>
+</div>
+
+<h2>Продажи по площадкам</h2><div class="card" id="plats"></div>
+<div id="wb-only">
+<h2>Воронка Wildberries (30 дн)</h2><div class="funnel" id="funnel"></div>
+<h2>Рекламные метрики WB</h2><div class="card" id="ads"></div>
+</div>
+<div id="oz-only">
+<h2>Рекламные метрики Ozon</h2><div class="card" id="adsoz"></div>
+</div>
+<h2>Куда уходят деньги <span class="note" id="money-period" style="font-size:14px"></span></h2><div class="card" id="money"></div>
+<h2>Кормят бизнес / Тянут вниз <span class="note" style="font-size:14px">неделя · нажмите на артикул — откроется юнит-экономика</span></h2>
+<div class="row2"><div class="card"><h3 style="margin-bottom:8px">🟢 Топ по прибыли</h3><table class="tbl" id="top"></table></div>
+<div class="card"><h3 style="margin-bottom:8px">🔴 Убыточные</h3><table class="tbl" id="loss"></table></div></div>
+</div>
+<nav class="tabbar">
+<a href="pult.html" class="on"><span class="ic">📊</span>Пульт</a>
+<a href="rnp.html"><span class="ic">📈</span>РНП</a>
+<a href="reports.html"><span class="ic">📄</span>Отчёты</a>
+</nav>
+<script>
+const PULT = {"generated": "2026-12-11 00:42", "period": "2026-11-11 — 2026-12-10", "kpi": {"orders": {"v": 2252, "delta": 20.4, "note": "на 8 564 612 ₽"}, "buyout": {"v": 54.0, "delta": -4.1, "note": "выкуплено 699 шт, было 58.1%"}, "drr": {"v": 6.3, "note": "реклама WB 319 266 ₽ за 30 дн."}, "avg_check": {"v": 3803, "delta": null, "note": "заказ, обе площадки"}, "coverage": {"v": 142, "note": "Ozon 34 дн · 🔴 23 SKU меньше 14 дн"}, "profit": {"v": 120718, "note": "РНП WB расчётно за 26 дн; точный итог — недельный отчёт"}}, "kpis": {"all": {"profit": {"label": "Расчётная прибыль WB (РНП)", "v": 120718, "note": "за 26 дн; точный итог обеих площадок — недельный отчёт"}, "orders": {"label": "Заказы (30 дн)", "v": 2252, "delta": 20.4, "note": "на 8 564 612 ₽"}, "buyout": {"label": "Процент выкупа WB", "v": 54.0, "note": "выкуплено 699 шт, было 58.1%"}, "drr": {"label": "ДРР WB (реклама / заказы)", "v": 6.3, "note": "реклама WB 319 266 ₽ за 30 дн."}, "check": {"label": "Средний чек заказа", "v": 3803, "note": "заказ, обе площадки"}, "cov": {"label": "Остатков хватит (WB)", "v": 142, "note": "Ozon 34 дн · 🔴 23 SKU меньше 14 дн"}}, "wb": {"profit": {"label": "Расчётная прибыль WB (РНП)", "v": 120718, "note": "за 26 дн; точный итог — недельный отчёт"}, "orders": {"label": "Заказы WB (30 дн)", "v": 1294, "delta": 14.4, "note": "на 5 103 415 ₽"}, "buyout": {"label": "Процент выкупа WB", "v": 54.0, "note": "выкуплено 699 шт, было 58.1%"}, "drr": {"label": "ДРР WB (реклама / заказы)", "v": 6.3, "note": "реклама WB 319 266 ₽ за 30 дн."}, "check": {"label": "Средний чек заказа WB", "v": 3944, "note": "по заказам WB за 30 дн"}, "cov": {"label": "Остатков хватит (WB)", "v": 142, "note": "🔴 17 SKU меньше 14 дн"}}, "oz": {"profit": {"label": "Прибыль Ozon (неделя, точная)", "v": 41767, "note": "маржа 17.0% за 30.11.2026 – 06.12.2026"}, "orders": {"label": "Заказы Ozon (30 дн)", "v": 958, "delta": 29.5, "note": "на 3 461 197 ₽ по аналитике Ozon (завышена: по заказам)"}, "buyout": {"label": "Процент выкупа Ozon", "v": null, "note": "Ozon не отдаёт выкуп по дням — смотрите недельный отчёт"}, "drr": {"label": "ДРР Ozon (в продвижении)", "v": 26.4, "note": "реклама Ozon 87 267 ₽ за 14 дн; слив 22 350 ₽"}, "check": {"label": "Средний чек заказа Ozon", "v": 3613, "note": "по аналитике Ozon за 30 дн"}, "cov": {"label": "Остатков хватит (Ozon)", "v": 34, "note": "🔴 6 SKU меньше 14 дн"}}}, "brief": ["За 26 дней расчётная прибыль WB (РНП) 120 718 ₽ при выручке 683 852 ₽; точный итог — недельный отчёт.", "Заказы за 30 дней: 2252 (20.4% к прошлым 30 дн.). Выкуп WB 54.0%.", "Больше всего выручки приносит Ozon. Реклама WB за 30 дн: 319 266 ₽  ДРР 6.3%.", "Красная зона остатков: 23 SKU меньше 14 дней запаса.", "Нужны решения по 6 вопросам — ниже."], "funnel": [{"label": "Переходы в карточку", "v": 88946}, {"label": "Корзина", "v": 6411, "conv": 7.2}, {"label": "Заказ", "v": 1294, "conv": 1.5}, {"label": "Выкуп", "v": 699, "conv": 54.0}], "platforms": [{"name": "Wildberries", "rev": 683852, "note": "заказы 1294 · выкуп 54.0%"}, {"name": "Ozon", "rev": 3461197, "note": "заказы 958 · по аналитике Ozon"}], "ads": {"spend30": 319266, "drr": 6.3, "leak_zero": 6, "leak_over": 13, "leak_note": "свежий аудит 09.12: 6 SKU без заказов, 13 сверх ДРР", "ctr": null}, "ads_oz": {"days": 14, "period": "2026-11-27 — 2026-12-10", "spend": 87267, "drr_adv": 26.4, "leak_zero": 0, "leak_over": 4, "leak_sum": 22350, "leak_pct": 25.6, "updated": "2026-12-10 23:34"}, "money": [{"label": "Комиссия и эквайринг", "value": 59716}, {"label": "Логистика", "value": 108018}, {"label": "Хранение", "value": 3352}, {"label": "Реклама", "value": 116583}, {"label": "Штрафы", "value": 258}, {"label": "Прочие услуги", "value": 7170}, {"label": "Себестоимость", "value": 194240}, {"label": "НДС", "value": 29142}, {"label": "Налог УСН", "value": 40951}, {"label": "Чистая прибыль", "value": 66884, "good": true}], "money_period": "30.11–06.12", "series": [{"date": "2026-11-06", "v": 0}, {"date": "2026-11-09", "v": 0}, {"date": "2026-11-14", "v": 0}, {"date": "2026-11-15", "v": 0}, {"date": "2026-11-18", "v": 183}, {"date": "2026-11-19", "v": 0}, {"date": "2026-11-20", "v": 0}, {"date": "2026-11-21", "v": -19}, {"date": "2026-11-22", "v": 0}, {"date": "2026-11-23", "v": 888}, {"date": "2026-11-24", "v": 1886}, {"date": "2026-11-25", "v": 0}, {"date": "2026-11-26", "v": 0}, {"date": "2026-11-27", "v": 700}, {"date": "2026-11-28", "v": 1612}, {"date": "2026-11-29", "v": 0}, {"date": "2026-11-30", "v": 484}, {"date": "2026-12-01", "v": 2261}, {"date": "2026-12-02", "v": 2218}, {"date": "2026-12-03", "v": 13562}, {"date": "2026-12-04", "v": 10355}, {"date": "2026-12-05", "v": 8868}, {"date": "2026-12-06", "v": 15752}, {"date": "2026-12-07", "v": 33822}, {"date": "2026-12-08", "v": 3810}, {"date": "2026-12-09", "v": 24336}], "top_profit": [{"mp": "WB", "article": "слинг бежевый", "profit": 10574, "econ": {"sold": 19.0, "returns": 2.0, "net_qty": 17.0, "revenue": 37199.63, "commission": -3553.92, "logistics": -4254.36, "storage": -186.2, "ads": -2480.0, "penalty": 0.0, "other": 0.0, "payout": 26725.15, "cogs_unit": 700.0, "cogs": -11900.0, "vat": -1771.41, "tax": -2479.98, "profit": 10573.76, "margin": 28.4, "per_unit": 621.99, "roi": 88.9, "sku": "1152582760"}}, {"mp": "WB", "article": "слинг серый", "profit": 10128, "econ": {"sold": 23.0, "returns": 2.0, "net_qty": 21.0, "revenue": 46359.83, "commission": -4147.05, "logistics": -4433.34, "storage": -287.01, "ads": -7366.0, "penalty": 0.0, "other": 0.0, "payout": 30126.43, "cogs_unit": 700.0, "cogs": -14700.0, "vat": -2207.61, "tax": -3090.66, "profit": 10128.16, "margin": 21.8, "per_unit": 482.29, "roi": 68.9, "sku": "276246884"}}, {"mp": "Ozon", "article": "Слинг Черный", "profit": 10049, "econ": {"sold": 22.0, "returns": 1.0, "net_qty": 21.0, "revenue": 41821.24, "commission": -2121.31, "logistics": -4590.97, "storage": -1.99, "ads": -6781.04, "penalty": -30.16, "other": 1232.53, "payout": 29528.3, "cogs_unit": 700.0, "cogs": -14700.0, "vat": -1991.49, "tax": -2788.08, "profit": 10048.73, "margin": 24.0, "per_unit": 478.51, "roi": 68.4, "sku": "1745037582"}}, {"mp": "WB", "article": "слинг черный", "profit": 8774, "econ": {"sold": 17.0, "returns": 4.0, "net_qty": 13.0, "revenue": 28162.9, "commission": -1913.47, "logistics": -3638.22, "storage": -158.42, "ads": -1360.0, "penalty": 0.0, "other": 0.0, "payout": 21092.79, "cogs_unit": 700.0, "cogs": -9100.0, "vat": -1341.09, "tax": -1877.53, "profit": 8774.18, "margin": 31.2, "per_unit": 674.94, "roi": 96.4, "sku": "276244671"}}, {"mp": "WB", "article": "слинг белый", "profit": 8174, "econ": {"sold": 33.0, "returns": 2.0, "net_qty": 31.0, "revenue": 68905.01, "commission": -6678.85, "logistics": -6359.64, "storage": -330.62, "ads": -17787.0, "penalty": 0.0, "other": 0.0, "payout": 37748.9, "cogs_unit": 700.0, "cogs": -21700.0, "vat": -3281.19, "tax": -4593.67, "profit": 8174.04, "margin": 11.9, "per_unit": 263.68, "roi": 37.7, "sku": "276244011"}}, {"mp": "Ozon", "article": "Слинг Бежевый", "profit": 7850, "econ": {"sold": 17.0, "returns": 3.0, "net_qty": 14.0, "revenue": 32482.93, "commission": -1369.04, "logistics": -4341.46, "storage": -1.54, "ads": -6336.33, "penalty": -23.43, "other": 951.19, "payout": 21362.32, "cogs_unit": 700.0, "cogs": -9800.0, "vat": -1546.81, "tax": -2165.53, "profit": 7849.98, "margin": 24.2, "per_unit": 560.71, "roi": 80.1, "sku": "4756240640"}}, {"mp": "Ozon", "article": "ХалатФиолетовый130", "profit": 5284, "econ": {"sold": 7.0, "returns": 0.0, "net_qty": 7.0, "revenue": 18491.85, "commission": -2592.94, "logistics": -2169.47, "storage": -0.88, "ads": -2308.91, "penalty": -13.34, "other": 541.3, "payout": 11947.62, "cogs_unit": 650.0, "cogs": -4550.0, "vat": -880.56, "tax": -1232.79, "profit": 5284.26, "margin": 28.6, "per_unit": 754.89, "roi": 116.1, "sku": "3358099416"}}, {"mp": "Ozon", "article": "ХалатРадуга110", "profit": 5018, "econ": {"sold": 4.0, "returns": 0.0, "net_qty": 4.0, "revenue": 13007.1, "commission": -2469.75, "logistics": -1807.56, "storage": -0.62, "ads": 0.0, "penalty": -9.38, "other": 384.9, "payout": 9104.69, "cogs_unit": 650.0, "cogs": -2600.0, "vat": -619.39, "tax": -867.14, "profit": 5018.16, "margin": 38.6, "per_unit": 1254.54, "roi": 193.0, "sku": "3358099735"}}, {"mp": "WB", "article": "боди черный", "profit": 4762, "econ": {"sold": 8.0, "returns": 0.0, "net_qty": 8.0, "revenue": 30358.98, "commission": -4432.92, "logistics": -4303.92, "storage": -96.03, "ads": -6095.0, "penalty": 0.0, "other": 0.0, "payout": 15431.11, "cogs_unit": 900.0, "cogs": -7200.0, "vat": -1445.67, "tax": -2023.93, "profit": 4761.52, "margin": 15.7, "per_unit": 595.19, "roi": 66.1, "sku": "500356979"}}, {"mp": "Ozon", "article": "ХалатРадуга130", "profit": 4598, "econ": {"sold": 9.0, "returns": 1.0, "net_qty": 8.0, "revenue": 16922.04, "commission": -1601.66, "logistics": -2383.1, "storage": -0.8, "ads": -1693.04, "penalty": -12.2, "other": 500.74, "payout": 11731.97, "cogs_unit": 650.0, "cogs": -5200.0, "vat": -805.81, "tax": -1128.14, "profit": 4598.02, "margin": 27.2, "per_unit": 574.75, "roi": 88.4, "sku": "3358099848"}}], "top_loss": [{"mp": "WB", "article": "комбо велюр lux 24", "profit": -11137, "econ": {"sold": 0.0, "returns": 0.0, "net_qty": 0.0, "revenue": 0.0, "commission": 0.0, "logistics": -11137.4, "storage": 0.0, "ads": 0.0, "penalty": 0.0, "other": 0.0, "payout": -11137.4, "cogs_unit": 8200.0, "cogs": -0.0, "vat": -0.0, "tax": -0.0, "profit": -11137.4, "margin": null, "per_unit": null, "roi": null, "sku": "212096191"}}, {"mp": "Ozon", "article": "Боди Черный XXL", "profit": -7083, "econ": {"sold": 3.0, "returns": 2.0, "net_qty": 1.0, "revenue": 1438.14, "commission": -4.18, "logistics": -2380.37, "storage": -0.07, "ads": -5103.89, "penalty": -1.04, "other": 32.83, "payout": -6018.57, "cogs_unit": 900.0, "cogs": -900.0, "vat": -68.48, "tax": -95.88, "profit": -7082.93, "margin": -492.5, "per_unit": -7082.93, "roi": -787.0, "sku": "2824528167"}}, {"mp": "WB", "article": "nmID 164744600", "profit": -6978, "econ": {"sold": 0.0, "returns": 0.0, "net_qty": 0.0, "revenue": 0.0, "commission": 0.0, "logistics": 0.0, "storage": 0.0, "ads": -6978.0, "penalty": 0.0, "other": 0.0, "payout": -6978.0, "cogs_unit": 3600.0, "cogs": -0.0, "vat": -0.0, "tax": -0.0, "profit": -6978.0, "margin": null, "per_unit": null, "roi": null, "sku": "164744600"}}, {"mp": "WB", "article": "комбо роджер шоколадный", "profit": -4398, "econ": {"sold": 0.0, "returns": 0.0, "net_qty": 0.0, "revenue": 0.0, "commission": 0.0, "logistics": -4398.2, "storage": 0.0, "ads": 0.0, "penalty": 0.0, "other": 0.0, "payout": -4398.2, "cogs_unit": 8200.0, "cogs": -0.0, "vat": -0.0, "tax": -0.0, "profit": -4398.2, "margin": null, "per_unit": null, "roi": null, "sku": "229225728"}}, {"mp": "WB", "article": "nmID 149535583", "profit": -3976, "econ": {"sold": 0.0, "returns": 0.0, "net_qty": 0.0, "revenue": 0.0, "commission": 0.0, "logistics": 0.0, "storage": 0.0, "ads": -3976.0, "penalty": 0.0, "other": 0.0, "payout": -3976.0, "cogs_unit": 4600.0, "cogs": -0.0, "vat": -0.0, "tax": -0.0, "profit": -3976.0, "margin": null, "per_unit": null, "roi": null, "sku": "149535583"}}, {"mp": "Ozon", "article": "Боди Черный L", "profit": -3014, "econ": {"sold": 1.0, "returns": 2.0, "net_qty": -1.0, "revenue": -1724.02, "commission": 32.43, "logistics": -2285.38, "storage": 0.0, "ads": 0.0, "penalty": 0.0, "other": -18.88, "payout": -3995.85, "cogs_unit": 900.0, "cogs": 900.0, "vat": 82.1, "tax": 0.0, "profit": -3013.75, "margin": null, "per_unit": null, "roi": null, "sku": "2824527970"}}, {"mp": "WB", "article": "комбо черный велюр", "profit": -2850, "econ": {"sold": 1.0, "returns": 0.0, "net_qty": 1.0, "revenue": 23327.0, "commission": -4332.11, "logistics": -4243.2, "storage": 0.0, "ads": -6736.0, "penalty": 0.0, "other": 0.0, "payout": 8015.69, "cogs_unit": 8200.0, "cogs": -8200.0, "vat": -1110.81, "tax": -1555.13, "profit": -2850.25, "margin": -12.2, "per_unit": -2850.25, "roi": -34.8, "sku": "212747229"}}, {"mp": "Ozon", "article": "ХалатРадуга120", "profit": -2354, "econ": {"sold": 7.0, "returns": 0.0, "net_qty": 7.0, "revenue": 13163.7, "commission": -1430.95, "logistics": -2002.88, "storage": -0.63, "ads": -6408.62, "penalty": -9.49, "other": 389.53, "payout": 3700.66, "cogs_unit": 650.0, "cogs": -4550.0, "vat": -626.84, "tax": -877.58, "profit": -2353.77, "margin": -17.9, "per_unit": -336.25, "roi": -51.7, "sku": "3358099393"}}, {"mp": "WB", "article": "боди бежевый", "profit": -1780, "econ": {"sold": 1.0, "returns": 0.0, "net_qty": 1.0, "revenue": 3810.0, "commission": -605.93, "logistics": -1223.64, "storage": -188.14, "ads": -2237.0, "penalty": 0.0, "other": 0.0, "payout": -444.71, "cogs_unit": 900.0, "cogs": -900.0, "vat": -181.43, "tax": -254.0, "profit": -1780.14, "margin": -46.7, "per_unit": -1780.14, "roi": -197.8, "sku": "500356978"}}, {"mp": "WB", "article": "халатфиолетовый", "profit": -1296, "econ": {"sold": 5.0, "returns": 0.0, "net_qty": 5.0, "revenue": 13324.0, "commission": -2016.72, "logistics": -4836.26, "storage": -455.89, "ads": -2538.0, "penalty": 0.0, "other": 0.0, "payout": 3477.13, "cogs_unit": 650.0, "cogs": -3250.0, "vat": -634.48, "tax": -888.27, "profit": -1295.61, "margin": -9.7, "per_unit": -259.12, "roi": -39.9, "sku": "727287780"}}], "actions": [{"agent": "Реклама Ozon", "text": "Остановить слив рекламы Ozon: 4 сверх ДРР на 22 350 ₽ за 14 дн", "sum": 22350, "details": "Аудит рекламы Ozon (Performance API), период 2026-11-27 — 2026-12-10: Слинг для новорожденных с 0 месяцев МАСТОЛ — слив 7 020 ₽ (ДРР 36.7% выше цели 15.0%); Слинг для новорожденных с 0 месяцев МАСТОЛ — слив 6 871 ₽ (ДРР 22.7% выше цели 15.0%); Слинг для новорожденных с 0 месяцев МАСТОЛ — слив 4 402 ₽ (ДРР 18.1% выше цели 15.0%); Слинг для новорожденных с 0 месяцев МАСТОЛ — слив 4 056 ₽ (ДРР 15.9% выше цели 15.0%)", "steps": ["Открыть HTML-отчёт «Аудит слива рекламы Ozon» (папка «отчёты»).", "По каждому SKU без заказов: остановить кампанию или снизить ставку (менеджер в кабинете Ozon — агент ставки не меняет).", "Через 3–5 дней агент перепроверит ДРР в ежедневном прогоне."]}, {"sum": 113522, "text": "Отгрузить план поставки: 42 поз., 1 288 шт (первый — Боди Черный XL)", "agent": "Логист", "details": "План поставки рассчитан по целевому запасу 60 дней. Крупнейшие позиции: Слинг Бежевый — 209 шт (остаток 21 дн); Слинг Белый — 196 шт (остаток 36 дн, маржа -26.7%); Боди Черный L — 102 шт (остаток 1 дн, маржа -11.0%); ХалатРадуга120 — 96 шт (остаток 5 дн, маржа 16.0%); Слинг Черный — 79 шт (остаток 34 дн)", "steps": ["Открыть отчёт «Логист» (ссылка в ежедневной сводке) и проверить план по складам.", "Одобрить — менеджер формирует поставку в кабинете WB/Ozon вручную (агент поставки не создаёт).", "После отгрузки со своего склада — отметить в таблице FF."]}, {"sum": 22298.0, "text": "Отправить 5 претензий маркетплейсам — вернуть 22 298 ₽ (тексты в отчёте)", "agent": "Потеряшки", "details": "Агент нашёл товары, которые маркетплейсы потеряли/списали при отменах и возвратах. Тексты претензий с номерами отправлений готовы — кнопка «Скопировать претензию» в HTML-отчёте.", "steps": ["Открыть отчёт «Потеряшки» из ежедневной сводки.", "Скопировать каждую претензию и отправить в поддержку WB/Ozon от имени продавца (агент не отправляет).", "Отметить отправленные — через 7 дней агент проверит ответ."]}, {"sum": 17780, "text": "Остановить слив рекламы: 9 арт. без заказов на 8 578 ₽, 7 сверх ДРР на 9 202 ₽ /7 дн", "agent": "Реклама", "details": "Аудит рекламы WB: артикулы с расходом без заказов и кампании сверх целевого ДРР. Деньги продолжают списываться каждый день, пока кампании активны.", "steps": ["Открыть HTML-отчёт «Аудит слива рекламы» — там список артикулов и сумм.", "Решение: остановить/снизить ставки на артикулах без заказов (менеджер в кабинете WB; агент ставки не меняет).", "Кандидатов в минус-фразы — подтвердить в том же отчёте."]}, {"sum": 15000, "text": "15 артикулов в нуле — срочный догруз, продажи остановлены", "agent": "Остатки", "details": "Артикулы с нулевым остатком при живых продажах — продажи остановлены, карточка теряет позиции: Комбо Черный Велюр (продажи 0.1/день); Комбо Черный кожа (продажи 0.1/день); Комбо Серый Велюр (продажи 0.1/день); Комбо Велюр Lux 20 (продажи 0.1/день); Комбо Светло-розовый кожа (продажи 0.07/день); Комбо Бежевый велюр (продажи 0.07/день); Комбо Белый кожа (продажи 0.03/день); Комбо Велюр Lux 24 (продажи 0.03/день)", "steps": ["Проверить остаток на своём складе (таблица FF).", "Если есть — срочный догруз на ближайший склад WB / кластер Ozon из отчёта «Логист».", "Если своего остатка нет — решить: закупка или вывод артикула."]}, {"sum": 10952, "text": "Разобрать убыточные артикулы (Слинг Белый и др.) — минус 10 952 ₽", "agent": "Финансы", "details": "Убыточные артикулы недели: комбо велюр lux 24 (WB) -11 137 ₽; Боди Черный XXL (Ozon) -7 083 ₽; nmID 164744600 (WB) -6 978 ₽; комбо роджер шоколадный (WB) -4 398 ₽; nmID 149535583 (WB) -3 976 ₽. Детали — в блоке «Тянут вниз», нажмите на артикул.", "steps": ["Открыть юнит-экономику артикула (блок «Тянут вниз» ниже).", "Типовые решения: убрать рекламу с убыточного SKU, поднять цену, вывести размер/цвет.", "После решения менеджер фиксирует действие — аналитик продаж проверит эффект на следующей неделе."]}], "agents": [{"agent": "Финансы", "status": "⚠️", "phrase": "последний точный день 06.12: Ozon 14 726 ₽, WB по списаниям -16 501 ₽; РНП WB за 08.12 расчётно 3 810 ₽", "amount": -1775}, {"agent": "Реклама", "status": "⚠️", "phrase": "слив 17 780 ₽/7 дн (без заказов 8 578, сверх ДРР 9 202), ДРР 7.6%", "amount": 17780}, {"agent": "Остатки", "status": "⚠️", "phrase": "красная зона 23 поз. (15 в нуле), WB 6 414 / Ozon 943 шт", "amount": 0}, {"agent": "Логист", "status": "⚠️", "phrase": "к отгрузке 42 поз., 1 288 шт", "amount": 0}, {"agent": "Габариты", "status": "✅", "phrase": "новых замеров склада нет, удержаний 0 ₽", "amount": 0}, {"agent": "Потеряшки", "status": "⚠️", "phrase": "🔴 5 на 22 298 ₽, 🟠 4 на 18 201 ₽ — претензии готовы", "amount": 22298.0}, {"agent": "Отзывы", "status": "✅", "phrase": "без ответа 0, за 7 дн 26 шт, средняя 4.69", "amount": 0}, {"agent": "Конкуренты", "status": "⚠️", "phrase": "свежий замер не удался (антибот WB), данные за 2026-12-06", "amount": 0}, {"status": "⚠️", "agent": "Реклама Ozon", "phrase": "расход 87 267 ₽/14 дн · слив 22 350 ₽ (25.6%)  ДРР в продвижении 26.4%"}], "reviews": {"unanswered": [], "week": {"total": 26, "avg_rating": 4.69, "stars": {"1": 1, "2": 1, "3": 0, "4": 1, "5": 23}, "negative": [{"id": "aO5U37v0OiiZbc8Zk4TU", "date": "2026-12-08", "rating": 2, "article": "Киров Б-Ракушка Черный колеса", "nmId": 149535583, "text": "Это все запчасти? Ножка не держится, не хватает запчастей", "user": "", "pros": "", "cons": ""}, {"id": "LJSmwb1Gu0KBWGBaVQLw", "date": "2026-12-08", "rating": 1, "article": "Киров Б-Ракушка Черный колеса", "nmId": 149535583, "text": "Пишу отзыв по истечению времени. Сначала все было хорошо, удобный, добротный стул. Но 2 недели стала замечать, что опускаюсь на стуле. А сейчас так вообще, сижу 10 мин и несколько раз нужно поднимать механизм.", "user": "", "pros": "", "cons": ""}]}, "avg": 0}, "warnings": []};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const R=(id,t)=>document.getElementById(id).innerHTML=t;
+document.getElementById('period').textContent=PULT.period+' · обновлено '+PULT.generated;
+let PLAT='all';
+function renderKpi(){
+  const K=PULT.kpis[PLAT];
+  const put=(key,suffix)=>{const k=K[key];
+    document.getElementById('k-'+key+'-l').textContent=k.label;
+    document.getElementById('k-'+key).innerHTML=(k.v==null?'—':(key=='buyout'||key=='drr'?k.v+'%':fmt(k.v)+(suffix||'')));
+    document.getElementById('k-'+key+'-n').innerHTML=k.note||''};
+  put('profit',' ₽');
+  const o=K.orders;
+  document.getElementById('k-orders-l').textContent=o.label;
+  document.getElementById('k-orders').textContent=fmt(o.v);
+  document.getElementById('k-orders-n').innerHTML=(o.delta!=null?'<span class="'+(o.delta>=0?'up':'down')+'">'+(o.delta>=0?'↑':'↓')+Math.abs(o.delta)+'%</span> к прошлым 30 дн. · ':'')+o.note;
+  put('buyout');put('drr');put('check',' ₽');put('cov',' дн');
+  document.getElementById('wb-only').style.display=(PLAT=='oz'?'none':'block');
+  document.getElementById('oz-only').style.display=(PLAT=='wb'?'none':'block');
+  document.getElementById('spark').style.display=(PLAT=='oz'?'none':'block');
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.plat==PLAT));
+  renderTops();
+}
+window.setPlat=p=>{PLAT=p;renderKpi()};
+R('gen',PULT.generated);
+document.getElementById('brief').innerHTML=PULT.brief.map(x=>'<p>'+x+'</p>').join('');
+R('b-tasks',PULT.actions.length);R('b-agents',PULT.agents.length);
+// sparkline
+const sr=PULT.series,mx=Math.max(...sr.map(d=>d.v),1);
+document.getElementById('spark').innerHTML='<svg width="180" height="44" viewBox="0 0 180 44"><polyline fill="none" stroke="#a8e6c0" stroke-width="2" points="'+sr.map((d,i)=>((i/(sr.length-1))*180).toFixed(1)+','+(40-((d.v/mx)*34)).toFixed(1)).join(' ')+'"/></svg>';
+// tasks with approve buttons
+const apprKey='mastol_pult_approved';
+let appr={};try{appr=JSON.parse(localStorage.getItem(apprKey)||'{}')}catch(e){}
+function renderApproved(){let s=0;for(const k in appr)s+=appr[k];R('b-approved','+'+fmt(s)+' ₽')}
+function renderTasks(){document.getElementById('tasks').innerHTML=PULT.actions.map((a,i)=>{const done=appr[a.text]!=null;
+const steps=(a.steps||[]).map(s=>'<li>'+s+'</li>').join('');
+return '<div class="task" id="task-'+i+'" onclick="toggleTask('+i+')"><span class="chev">▶</span><span class="who">'+a.agent+'</span><span class="tx">'+a.text+'</span><span class="sum">'+fmt(a.sum)+' ₽</span>'+(done?'<span class="note">одобрено</span>':'<button class="btn ok" onclick="event.stopPropagation();approve('+i+')">Одобрить</button>')+'</div>'
++'<div class="tdetail" id="tdet-'+i+'"><div>'+(a.details||'')+'</div>'+(steps?'<b>Что делать:</b><ol>'+steps+'</ol>':'')+'</div>'}).join('')||'<div class="note">задач нет</div>'}
+window.toggleTask=i=>{document.getElementById('task-'+i).classList.toggle('open');document.getElementById('tdet-'+i).classList.toggle('show')};
+document.addEventListener('click',ev=>{const r=ev.target.closest('tr.trow');if(r&&r.dataset.e){const el=document.getElementById(r.dataset.e);if(el)el.classList.toggle('show')}});
+window.approve=i=>{const a=PULT.actions[i];appr[a.text]=a.sum;localStorage.setItem(apprKey,JSON.stringify(appr));renderApproved();renderTasks()};
+renderApproved();renderTasks();
+document.getElementById('agents').innerHTML=PULT.agents.map(a=>'<div class="agent"><span class="'+(a.status=='✅'?'st-ok':'st-warn')+'">'+a.status+'</span><b>'+a.agent+'</b><span style="color:var(--mut);font-size:13px">'+a.phrase+'</span></div>').join('');
+R('warns',PULT.warnings.length?'⚠️ '+PULT.warnings.join('; '):'Проверка данных 09.12: заказы WB совпали с API (23 заказа без отмен), остатки 6 414 WB / 943 Ozon совпали. Известная методическая разница: аналитика Ozon считает выручку по заказам (завышено), наш отчёт — по списаниям.');
+R('plats',PULT.platforms.map(p=>{const mx=Math.max(...PULT.platforms.map(x=>x.rev))||1;return '<div class="bar"><span class="l">'+p.name+'</span><span class="b" style="width:'+Math.max(4,Math.round(p.rev/mx*60))+'%"></span><span><b>'+fmt(p.rev)+' ₽</b> · '+p.note+'</span></div>'}).join(''));
+document.getElementById('funnel').innerHTML=PULT.funnel.map(f=>'<div class="fstep"><div class="v">'+fmt(f.v)+'</div><div>'+f.label+'</div>'+(f.conv!=null?'<div class="c">'+f.conv+'%</div>':'')+'</div>').join('');
+R('ads','<div class="bar"><span class="l">Расход 30 дн</span><b>'+fmt(PULT.ads.spend30)+' ₽</b></div><div class="bar"><span class="l">ДРР</span><b>'+PULT.ads.drr+'%</b></div><div class="bar"><span class="l">Слив</span><b class="neg">'+PULT.ads.leak_zero+' SKU без заказов · '+PULT.ads.leak_over+' сверх ДРР</b></div><div class="note">'+PULT.ads.leak_note+' · CTR не собран (нет устойчивого эндпоинта WB)</div>');
+R('adsoz',PULT.ads_oz?'<div class="bar"><span class="l">Расход '+PULT.ads_oz.days+' дн</span><b>'+fmt(PULT.ads_oz.spend)+' ₽</b></div><div class="bar"><span class="l">ДРР в продвижении</span><b>'+(PULT.ads_oz.drr_adv!=null?PULT.ads_oz.drr_adv+'%':'—')+'</b></div><div class="bar"><span class="l">Слив</span><b class="neg">'+fmt(PULT.ads_oz.leak_sum)+' ₽ ('+PULT.ads_oz.leak_pct+'%) · '+PULT.ads_oz.leak_zero+' SKU без заказов · '+PULT.ads_oz.leak_over+' сверх ДРР</b></div><div class="note">аудит '+PULT.ads_oz.period+', обновлено '+PULT.ads_oz.updated+' · подробности в отчёте «Аудит слива рекламы Ozon»</div>':'<div class="note">Отчёт аудита рекламы Ozon ещё не собран — появится после ближайшего ежедневного прогона.</div>');
+R('money-period','неделя '+PULT.money_period);
+const mm=Math.max(...PULT.money.map(x=>x.value))||1;
+R('money',PULT.money.map(m=>'<div class="bar'+(m.good?' good':'')+'"><span class="l">'+m.label+'</span><span class="b" style="width:'+Math.max(3,Math.round(m.value/mm*55))+'%"></span><span><b>'+fmt(m.value)+' ₽</b></span></div>').join(''));
+function econRow(t,id){
+  const e=t.econ;if(!e)return '';
+  const cell=(l,v)=>v==null?'':'<div><span class="note">'+l+'</span><b>'+v+'</b></div>';
+  return '<tr class="econ" id="'+id+'"><td colspan="3"><b>Юнит-экономика недели · '+t.article+' ('+t.mp+')</b>'
+    +'<div class="egrid">'
+    +cell('Выкуплено нетто, шт',e.net_qty)
+    +cell('Возвраты, шт',e.returns)
+    +cell('Выручка',e.revenue!=null?fmt(e.revenue)+' ₽':null)
+    +cell('Комиссия и эквайринг',e.commission!=null?fmt(e.commission)+' ₽':null)
+    +cell('Логистика',e.logistics!=null?fmt(e.logistics)+' ₽':null)
+    +cell('Хранение',e.storage!=null?fmt(e.storage)+' ₽':null)
+    +cell('Реклама',e.ads!=null?fmt(e.ads)+' ₽':null)
+    +cell('Штрафы',e.penalty!=null?fmt(e.penalty)+' ₽':null)
+    +cell('Себестоимость/шт',e.cogs_unit!=null?fmt(e.cogs_unit)+' ₽':null)
+    +cell('НДС',e.vat!=null?fmt(e.vat)+' ₽':null)
+    +cell('Налог УСН',e.tax!=null?fmt(e.tax)+' ₽':null)
+    +cell('Чистая прибыль',e.profit!=null?fmt(e.profit)+' ₽':null)
+    +cell('Маржа',e.margin!=null?e.margin+'%':null)
+    +cell('Прибыль на шт',e.per_unit!=null?fmt(e.per_unit)+' ₽':null)
+    +cell('ROI',e.roi!=null?e.roi+'%':null)
+    +'</div></td></tr>';
+}
+function renderTops(){
+  const filt=t=>PLAT=='all'||t.mp.toLowerCase().startsWith(PLAT==='wb'?'wb':'ozon');
+  const draw=(list,neg,pref)=>list.map((t,i)=>filt(t)?
+    '<tr class="trow" data-e="'+pref+i+'"><td>'+t.article+'</td><td>'+t.mp+'</td><td class="r'+(neg?' neg':'')+'">'+fmt(t.profit)+' ₽</td></tr>'+econRow(t,pref+i):'').join('');
+  document.getElementById('top').innerHTML=draw(PULT.top_profit,false,'tp')||'<tr><td>нет данных</td></tr>';
+  document.getElementById('loss').innerHTML=draw(PULT.top_loss,true,'tl')||'<tr><td>нет данных</td></tr>';
+}
+renderKpi();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+// ---- push-уведомления (активны, когда на хостинге лежит push_config.json) ----
+let PUSH_CFG=null;
+fetch('push_config.json').then(r=>r.ok?r.json():null).then(c=>{
+  if(c&&c.worker_url&&c.vapid_public){PUSH_CFG=c;document.getElementById('push-btn').style.display='inline-flex';
+    if(Notification.permission==='granted')document.getElementById('push-btn').textContent='🔔 Включены';}
+}).catch(()=>{});
+function b64toU8(b){const p='='.repeat((4-b.length%4)%4);const s=(b+p).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(s);return Uint8Array.from([...raw].map(ch=>ch.charCodeAt(0)))}
+window.enablePush=async()=>{
+  if(!PUSH_CFG)return;
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){alert('Уведомления запрещены в настройках браузера');return}
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64toU8(PUSH_CFG.vapid_public)});
+    await fetch(PUSH_CFG.worker_url.replace(/\/$/,'')+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub.toJSON())});
+    document.getElementById('push-btn').textContent='🔔 Включены';
+  }catch(e){alert('Не удалось включить уведомления: '+e.message)}
+};
+</script></body></html>

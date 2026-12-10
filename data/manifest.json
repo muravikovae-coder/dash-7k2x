@@ -1,5 +1,5 @@
 {
- "generated_at": "11.12.2026 04:17",
+ "generated_at": "11.12.2026 04:20",
  "daily": [
   {
    "id": "profit_yday",
@@ -425,19 +425,23 @@
    "id": "director",
    "title": "Сводка Директора",
    "icon": "🧠",
-   "updated": "2026-12-09",
+   "updated": "2026-12-11",
    "kpis": [
     {
      "label": "Агентов в норме",
-     "value": 2,
+     "value": 3,
      "unit": "",
-     "better": "up"
+     "better": "up",
+     "delta": 1,
+     "delta_pct": 50.0
     },
     {
      "label": "Требуют решения",
-     "value": 6,
+     "value": 5,
      "unit": "",
-     "better": "down"
+     "better": "down",
+     "delta": -1,
+     "delta_pct": -16.7
     },
     {
      "label": "Нет данных",
@@ -452,7 +456,7 @@
      "better": "down"
     }
    ],
-   "html": "data/reports/директор_2026-12-09.html",
+   "html": "data/reports/директор_2026-12-11.html",
    "note": "Отгрузить план поставки: 42 поз., 1 288 шт (первый — Боди Черный XL)",
    "warn": null,
    "mp": "both"
@@ -956,7 +960,7 @@
    "icon": "🎬",
    "name": "Директор",
    "when": "ежедневно 8:00",
-   "last": "2026-12-09",
+   "last": "2026-12-11",
    "runnable": true
   },
   {

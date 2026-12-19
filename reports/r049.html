@@ -1,50 +1,254 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Где реклама WB сливает деньги</title>
+<title>Потерянные товары — отчёт</title>
 <style>
-:root{--bg:#fafaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:#e6e4dd;--acc:#cb11ab;--bad:#d8343b;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#141416;--fg:#f2f2f2;--mut:#9a9aa2;--line:#2c2c31;--card:#1c1c20}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.k{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.big{font-size:64px;font-weight:800;color:var(--bad);line-height:1.05;margin:6px 0}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.tile{flex:1 1 160px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.tile b{display:block;font-size:22px}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 2px}
-.sub{color:var(--mut);margin:0 0 12px}
-ol{padding-left:20px}li{margin:6px 0}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--mut);font-weight:600;font-size:12px}td:nth-child(3){white-space:normal;max-width:260px}
-a{color:var(--acc)}.empty{color:var(--mut)}
-.mg{margin:10px 0}.mh{font-weight:600;font-size:13px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:13px}
-footer{color:var(--mut);font-size:12px;margin-top:40px}
-</style></head><body><main>
-<div class="hero">
-<h1>Где реклама Wildberries сливает деньги</h1>
-<div class="k">Период 2026-12-01 — 2026-12-07 · 26 кампаний · 32 артикулов</div>
-<div class="big">17 780 ₽</div>
-<div class="k">слито за период — 27% рекламного бюджета</div>
-<div class="row">
-<div class="tile"><span class="k">Расход на рекламу</span><b>66 282 ₽</b></div>
-<div class="tile"><span class="k">Заказы с рекламы</span><b>877 877 ₽</b></div>
-<div class="tile"><span class="k">ДРР общий</span><b>7.6%</b></div>
-<div class="tile"><span class="k">Без заказов</span><b>8 578 ₽</b></div>
-<div class="tile"><span class="k">Переплата сверх ДРР 15%</span><b>9 202 ₽</b></div>
-<div class="tile"><span class="k">Запросы без заказов*</span><b>0 ₽</b></div>
-</div></div>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1d1d1f;background:#f6f7f9}
+h1{margin:0 0 4px} .sub{color:#666;margin-bottom:20px}
+.total{background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:24px;box-shadow:0 1px 3px #0001}
+.total b{font-size:34px;display:block;margin-top:4px}
+h2{margin:28px 0 4px} .hint{color:#666;margin:0 0 12px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;margin:10px 0;box-shadow:0 1px 3px #0001}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.amt{font-weight:700;font-size:18px;white-space:nowrap} .meta{color:#555;font-size:14px;margin:4px 0}
+.why{margin:8px 0;font-size:14px}
+details{margin-top:8px} pre{white-space:pre-wrap;background:#f3f4f6;padding:12px;border-radius:8px;font-size:13px}
+button,a.btn{border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button{background:#005bff;color:#fff} a.btn{background:#eef0f3;color:#1d1d1f}
+button.done{background:#1a9e4b}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef0f3;margin-right:6px}
+.empty{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#555}
+</style></head><body>
+<h1>Потерянные товары</h1>
+<div class="sub">Отчёт от 13.12.2026 13:08. Агент только читает данные — в кабинетах ничего не изменено.</div>
+<div class="total">Маркетплейсы, вероятно, должны вам<b>22 298 ₽</b>
+<span class="meta">5 явных потерь. Плюс спорные случаи (утилизация без вашего решения и т.п.): 4 шт на 18 201 ₽. Под наблюдением: 2.<br>
+Сумма — оценка по цене продажи; точную сумму компенсации определит маркетплейс.</span></div>
+<h2>🔴 Подать претензию · 5 шт · 22 298 ₽</h2><p class='hint'>Товар потерян или списан, денег нет — смело отправляйте претензию.</p><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>Боди Черный M</b>
+<div class="meta">Боди утягивающее комбидресс под платье</div>
+<div class="meta">№ 0213523964-0118-1 · 02.10.2026 · статус: Списали товар</div>
+</div><div class="amt">6 658 ₽</div></div>
+<div class="why">Ozon списал товар, компенсация не начислена</div>
+<button onclick="cp('c0_0',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c0_0">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
 
-<h2>Что сделать в первую очередь</h2><ol><li>Остановить или переделать рекламу у <b>9</b> артикулов, которые тратят деньги без заказов (−8 578 ₽). Сначала проверьте карточку: фото, цену, отзывы, остатки.</li><li>Снизить ставки у <b>7</b> артикулов с ДРР выше 15% — переплата 9 202 ₽.</li></ol>
+Номер отправления: 0213523964-0118-1
+Артикул: Боди Черный M (SKU 2824530476), «Боди утягивающее комбидресс под платье», кол-во: 1 шт.
+Схема: FBO. Тип: Отмена. Причина: Покупатель не забрал заказ.
+Дата возврата/отмены: 02.10.2026.
+Текущий статус в разделе «Возвраты»: «Списали товар» (с 06.10.2026).
+Штрихкод возврата: ii16016483553.
 
-<section><h2>1. Артикулы: расход есть, заказов нет</h2><p class='sub'>Весь расход здесь — слив.</p><div class="tw"><table><thead><tr><th>Кампания</th><th>Артикул</th><th>Товар</th><th>Показы</th><th>Клики</th><th>Расход</th></tr></thead><tbody><tr><td>Кампания от 30.11.2026</td><td><a href="https://www.wildberries.ru/catalog/164744600/detail.aspx" target="_blank">164744600</a></td><td></td><td>10589</td><td>149</td><td>5 013 ₽</td></tr><tr><td>Кампания от 30.11.2026</td><td><a href="https://www.wildberries.ru/catalog/149535583/detail.aspx" target="_blank">149535583</a></td><td></td><td>4647</td><td>81</td><td>2 058 ₽</td></tr><tr><td>198705639 - Штатив ИИ тест</td><td><a href="https://www.wildberries.ru/catalog/198705639/detail.aspx" target="_blank">198705639</a></td><td></td><td>3635</td><td>63</td><td>1 318 ₽</td></tr><tr><td>198705639 ★ Штатив для съемки</td><td><a href="https://www.wildberries.ru/catalog/198705639/detail.aspx" target="_blank">198705639</a></td><td></td><td>828</td><td>10</td><td>163 ₽</td></tr><tr><td>276246884 /Слинг серый полки</td><td><a href="https://www.wildberries.ru/catalog/276246884/detail.aspx" target="_blank">276246884</a></td><td></td><td>65</td><td>13</td><td>20 ₽</td></tr><tr><td>189426105 ★ Стул полки</td><td><a href="https://www.wildberries.ru/catalog/189426105/detail.aspx" target="_blank">189426105</a></td><td></td><td>10</td><td>0</td><td>3 ₽</td></tr><tr><td>189425151 /МГ Комбо черный кожа РП</td><td><a href="https://www.wildberries.ru/catalog/189425151/detail.aspx" target="_blank">189425151</a></td><td></td><td>5</td><td>0</td><td>1 ₽</td></tr><tr><td>858983330 Полки Свелый леопард (130-&gt;300-&gt;350-&gt;370 руб) 13.10</td><td><a href="https://www.wildberries.ru/catalog/858983330/detail.aspx" target="_blank">858983330</a></td><td></td><td>2</td><td>0</td><td>1 ₽</td></tr><tr><td>1152582759 Полки NEW (350 -&gt; 370) 13.10</td><td><a href="https://www.wildberries.ru/catalog/1152582759/detail.aspx" target="_blank">1152582759</a></td><td></td><td>1</td><td>0</td><td>0 ₽</td></tr></tbody></table></div></section>
-<section><h2>2. Артикулы с ДРР выше 15%</h2><p class='sub'>Слив = расход минус то, что было бы при целевом ДРР.</p><div class="tw"><table><thead><tr><th>Кампания</th><th>Артикул</th><th>Товар</th><th>Расход</th><th>Заказы, ₽</th><th>ДРР</th><th>Переплата</th></tr></thead><tbody><tr><td>276246886 - Хаки Точный топ тест до 07.12</td><td><a href="https://www.wildberries.ru/catalog/276246886/detail.aspx" target="_blank">276246886</a></td><td></td><td>5 006 ₽</td><td>6 556 ₽</td><td>76%</td><td><b>4 023 ₽</b></td></tr><tr><td>727299565 Халат полки радуга</td><td><a href="https://www.wildberries.ru/catalog/727299565/detail.aspx" target="_blank">727299565</a></td><td></td><td>2 756 ₽</td><td>8 400 ₽</td><td>33%</td><td><b>1 496 ₽</b></td></tr><tr><td>276246884 /Слинг серый Поиск</td><td><a href="https://www.wildberries.ru/catalog/276246884/detail.aspx" target="_blank">276246884</a></td><td></td><td>7 241 ₽</td><td>42 614 ₽</td><td>17%</td><td><b>849 ₽</b></td></tr><tr><td>276244011 Белый фикс</td><td><a href="https://www.wildberries.ru/catalog/276244011/detail.aspx" target="_blank">276244011</a></td><td></td><td>15 597 ₽</td><td>98 359 ₽</td><td>16%</td><td><b>844 ₽</b></td></tr><tr><td>727287780 Халат полки фиолетовый</td><td><a href="https://www.wildberries.ru/catalog/727287780/detail.aspx" target="_blank">727287780</a></td><td></td><td>2 712 ₽</td><td>12 600 ₽</td><td>22%</td><td><b>822 ₽</b></td></tr><tr><td>272558310 /МГ Слинг леопард РП (повыш 09.10, 13.10)</td><td><a href="https://www.wildberries.ru/catalog/272558310/detail.aspx" target="_blank">272558310</a></td><td></td><td>3 265 ₽</td><td>16 390 ₽</td><td>20%</td><td><b>806 ₽</b></td></tr><tr><td>858983329 CPC ТЕСТ Оранжевый ставка за первое место 01.10 -&gt; 20 р</td><td><a href="https://www.wildberries.ru/catalog/858983329/detail.aspx" target="_blank">858983329</a></td><td></td><td>1 346 ₽</td><td>6 556 ₽</td><td>21%</td><td><b>362 ₽</b></td></tr></tbody></table></div></section>
-<section><h2>3. Поисковые запросы, которые едят бюджет без заказов</h2><p class='sub'>Кандидаты в минус-фразы.</p><p class=empty>Таких кластеров нет (или кластеры недоступны для этих кампаний).</p></section>
-<section><h2>4. Показывают, но не кликают (CTR < порога)</h2><p class='sub'>Проблема в обложке или цене, а не в ставке.</p><p class=empty>Нет кластеров с низким CTR.</p></section>
-<section><h2>Минус-фразы — готовый список</h2><p class='sub'>Скопируйте в кабинет: Продвижение → кампания → Кластеры → Исключить.</p><p class=empty>Нечего исключать.</p></section>
-<footer>* Расход на поисковые запросы без заказов у артикулов, которые в целом продают (сверх переплаты по ДРР, без двойного счёта).<br>Отчёт построен по API «Продвижение» Wildberries, только чтение — в кабинете ничего не менялось.
-Заказы — по данным рекламной статистики WB (заказанные, не выкупленные).</footer>
-</main></body></html>
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 6 658 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>Боди Бежевый L</b>
+<div class="meta">Боди утягивающее комбидресс под платье</div>
+<div class="meta">№ 0153525965-0064-9 · 04.03.2026 · статус: Едет к вам</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Товар завис в статусе «Едет к вам» уже 147 дн.</div>
+<button onclick="cp('c0_1',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c0_1">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 0153525965-0064-9
+Артикул: Боди Бежевый L (SKU 2824526777), «Боди утягивающее комбидресс под платье», кол-во: 1 шт.
+Схема: FBO. Тип: Отмена. Причина: Покупатель отказался при вручении: недоволен качеством товара.
+Дата возврата/отмены: 04.03.2026.
+Текущий статус в разделе «Возвраты»: «Едет к вам» (с 18.07.2026).
+Штрихкод возврата: ii14488857783.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 6 000 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>Боди Бежевый XL</b>
+<div class="meta">Боди утягивающее комбидресс под платье</div>
+<div class="meta">№ 0153525965-0064-1 · 04.03.2026 · статус: Едет к вам</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Товар завис в статусе «Едет к вам» уже 160 дн.</div>
+<button onclick="cp('c0_2',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c0_2">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 0153525965-0064-1
+Артикул: Боди Бежевый XL (SKU 2824528091), «Боди утягивающее комбидресс под платье», кол-во: 1 шт.
+Схема: FBO. Тип: Отмена. Причина: Покупатель отказался при вручении: недоволен качеством товара.
+Дата возврата/отмены: 04.03.2026.
+Текущий статус в разделе «Возвраты»: «Едет к вам» (с 05.07.2026).
+Штрихкод возврата: ii13942684203.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 6 000 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>Слинг Хаки</b>
+<div class="meta">Переноска слинг для новорожденного</div>
+<div class="meta">№ 0124078156-0040-1 · 23.04.2026 · статус: Ищем товар</div>
+</div><div class="amt">3 400 ₽</div></div>
+<div class="why">Ozon ищет товар уже 155 дн., компенсации нет</div>
+<button onclick="cp('c0_3',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c0_3">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 0124078156-0040-1
+Артикул: Слинг Хаки (SKU 1745048322), «Переноска слинг для новорожденного», кол-во: 1 шт.
+Схема: FBO. Тип: Отмена. Причина: Не удалось доставить заказ.
+Дата возврата/отмены: 23.04.2026.
+Текущий статус в разделе «Возвраты»: «Ищем товар» (с 10.07.2026).
+Штрихкод возврата: ii14755748049.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 3 400 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>НожКрючок</b>
+<div class="meta">Крючок с лезвием для снятия резинки силиконовой без повреждения волос</div>
+<div class="meta">№ 18357811-0451-1 · 04.10.2026 · статус: Ожидает отправки</div>
+</div><div class="amt">240 ₽</div></div>
+<div class="why">Товар завис в статусе «Ожидает отправки» уже 70 дн.</div>
+<button onclick="cp('c0_4',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c0_4">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 18357811-0451-1
+Артикул: НожКрючок (SKU 1092350642), «Крючок с лезвием для снятия резинки силиконовой без повреждения волос», кол-во: 1 шт.
+Схема: FBS. Тип: Отмена. Причина: Не удалось доставить заказ.
+Дата возврата/отмены: 04.10.2026.
+Текущий статус в разделе «Возвраты»: «Ожидает отправки» (с 04.10.2026).
+Штрихкод возврата: 551528808213000.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 240 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><h2>🟠 Спорные — запросить объяснение · 4 шт · 18 201 ₽</h2><p class='hint'>Товар утилизирован или пропал без понятной причины. Если вы не давали согласия — отправляйте претензию.</p><div class="card"><div class="row"><div>
+<span class="tag">WB</span><span class="tag">МАСТОЛ WB</span>
+<b>Боди Бежевый</b> · L
+<div class="meta">Боди</div>
+<div class="meta">№ eAb.ia40a83fa56320ec8a03d809b064cfbd1.0.0 · 09.09.2026 · статус: Отменён</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Заказ отменён через 4 дн., но в финотчёте нет ни возврата товара на склад, ни компенсации</div>
+<button onclick="cp('c1_0',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.wildberries.ru/service-desk/appeals" target="_blank">Открыть поддержку WB ↗</a>
+<details><summary>Текст претензии</summary><pre id="c1_0">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ни на склад WB, ни ко мне.
+
+Номер заказа (srid): eAb.ia40a83fa56320ec8a03d809b064cfbd1.0.0
+Артикул продавца: Боди Бежевый, артикул WB: 500356978, размер: L, кол-во: 1 шт.
+Дата заказа: 09.09.2026.
+Склад отгрузки: Склад WB РФ. Отмена: да, 14.09.2026.
+По данным отчёта реализации по этому заказу нет ни продажи, ни возврата товара на склад, ни компенсации.
+Прошу найти товар и вернуть его на остаток либо компенсировать его стоимость — 6 000 ₽ — согласно оферте.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет WB → Обращения → Создать обращение → «Возвраты» / «Утерянный товар»</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">WB</span><span class="tag">МАСТОЛ WB</span>
+<b>Боди Черный</b> · L
+<div class="meta">Боди</div>
+<div class="meta">№ ex.i5ba069b80384fb8c7b751a18c4fd6632.0.0 · 09.10.2026 · статус: Отменён</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Заказ отменён через 2 дн., но в финотчёте нет ни возврата товара на склад, ни компенсации</div>
+<button onclick="cp('c1_1',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.wildberries.ru/service-desk/appeals" target="_blank">Открыть поддержку WB ↗</a>
+<details><summary>Текст претензии</summary><pre id="c1_1">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ни на склад WB, ни ко мне.
+
+Номер заказа (srid): ex.i5ba069b80384fb8c7b751a18c4fd6632.0.0
+Артикул продавца: Боди Черный, артикул WB: 500356979, размер: L, кол-во: 1 шт.
+Дата заказа: 09.10.2026.
+Склад отгрузки: Склад WB РФ. Отмена: да, 12.10.2026.
+По данным отчёта реализации по этому заказу нет ни продажи, ни возврата товара на склад, ни компенсации.
+Прошу найти товар и вернуть его на остаток либо компенсировать его стоимость — 6 000 ₽ — согласно оферте.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет WB → Обращения → Создать обращение → «Возвраты» / «Утерянный товар»</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">WB</span><span class="tag">МАСТОЛ WB</span>
+<b>Боди Бежевый</b> · L
+<div class="meta">Боди</div>
+<div class="meta">№ eb0.iddbe2f5f7f8ad312ec3193fcadb41203.0.0 · 07.10.2026 · статус: Отменён</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Заказ отменён через 17 дн., но в финотчёте нет ни возврата товара на склад, ни компенсации</div>
+<button onclick="cp('c1_2',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.wildberries.ru/service-desk/appeals" target="_blank">Открыть поддержку WB ↗</a>
+<details><summary>Текст претензии</summary><pre id="c1_2">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ни на склад WB, ни ко мне.
+
+Номер заказа (srid): eb0.iddbe2f5f7f8ad312ec3193fcadb41203.0.0
+Артикул продавца: Боди Бежевый, артикул WB: 500356978, размер: L, кол-во: 1 шт.
+Дата заказа: 07.10.2026.
+Склад отгрузки: Склад WB РФ. Отмена: да, 25.10.2026.
+По данным отчёта реализации по этому заказу нет ни продажи, ни возврата товара на склад, ни компенсации.
+Прошу найти товар и вернуть его на остаток либо компенсировать его стоимость — 6 000 ₽ — согласно оферте.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет WB → Обращения → Создать обращение → «Возвраты» / «Утерянный товар»</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>РезинкиСиликонС6</b>
+<div class="meta">Резинки для волос силиконовые / Маленькие резиночки набор 500 штук / Тонкие эластичные для</div>
+<div class="meta">№ 28928314-0190-1 · 25.12.2025 · статус: Утилизирован</div>
+</div><div class="amt">201 ₽</div></div>
+<div class="why">Возврат утилизирован. Если вы не давали согласия на утилизацию и не было подтверждённого брака — требуйте компенсацию</div>
+<button onclick="cp('c1_3',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c1_3">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 28928314-0190-1
+Артикул: РезинкиСиликонС6 (SKU 1340458860), «Резинки для волос силиконовые / Маленькие резиночки набор 500 штук / Тонкие эластичные для плетения», кол-во: 1 шт.
+Схема: FBO. Тип: Возврат от покупателя. Причина: Товар сломался при эксплуатации.
+Дата возврата/отмены: 25.12.2025.
+Текущий статус в разделе «Возвраты»: «Утилизирован» (с 29.12.2025).
+Штрихкод возврата: 601322614945000.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 201 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><h2>🟡 Пока следить · 2 шт · 5 960 ₽</h2><p class='hint'>Товар ещё «едет» или его ищут. Если статус не изменится — подавайте претензию.</p><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>Слинг Бежевый квадрат</b>
+<div class="meta">Переноска слинг для новорожденного</div>
+<div class="meta">№ 40581908-0159-1 · 11.09.2026 · статус: Едет на склад Ozon</div>
+</div><div class="amt">5 700 ₽</div></div>
+<div class="why">Товар завис в статусе «Едет на склад Ozon» уже 44 дн.</div>
+<button onclick="cp('c2_0',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c2_0">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 40581908-0159-1
+Артикул: Слинг Бежевый квадрат (SKU 4756334219), «Переноска слинг для новорожденного», кол-во: 1 шт.
+Схема: FBO. Тип: Отмена. Причина: Не удалось доставить заказ.
+Дата возврата/отмены: 11.09.2026.
+Текущий статус в разделе «Возвраты»: «Едет на склад Ozon» (с 30.10.2026).
+Штрихкод возврата: ii19190869878.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 5 700 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">Ozon</span><span class="tag">МАСТОЛ Ozon</span>
+<b>НожКрючок</b>
+<div class="meta">Крючок с лезвием для снятия резинки силиконовой без повреждения волос</div>
+<div class="meta">№ 0129524562-0432-1 · 16.11.2026 · статус: Ищем товар</div>
+</div><div class="amt">260 ₽</div></div>
+<div class="why">Ozon ищет товар (5 дн.). Если не найдёт — подавайте претензию</div>
+<button onclick="cp('c2_1',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.ozon.ru/app/messenger" target="_blank">Открыть поддержку Ozon ↗</a>
+<details><summary>Текст претензии</summary><pre id="c2_1">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ко мне.
+
+Номер отправления: 0129524562-0432-1
+Артикул: НожКрючок (SKU 1092350642), «Крючок с лезвием для снятия резинки силиконовой без повреждения волос», кол-во: 1 шт.
+Схема: FBS. Тип: Отмена. Причина: Не удалось доставить заказ.
+Дата возврата/отмены: 16.11.2026.
+Текущий статус в разделе «Возвраты»: «Ищем товар» (с 07.12.2026).
+Штрихкод возврата: ii50131165048.
+
+Товар не был возвращён на мой сток / мне, решения об утилизации я не принимал(а), компенсация не начислена. Прошу компенсировать стоимость товара — 260 ₽ — в соответствии с правилами Ozon, либо вернуть товар на сток.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет Ozon → Поддержка → Новое обращение → «Возвраты и отмены» (утерянный/списанный товар)</div></details></div><script>
+function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{
+b.textContent='✅ Скопировано — вставьте в обращение';b.classList.add('done')})}
+</script></body></html>

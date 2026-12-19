@@ -1,17 +1,67 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Директор — 16.12.2026</title>
-<style>:root{--bg:#070d1f;--ink:#e5ecf5;--mut:#8aa0bd;--card:#0e1628;--line:#1c2a45;--ok:#22d3ee;--warn:#fbbf24;--bad:#f472b6;--acc:#a78bfa}
-*{margin:0;box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:24px}
-.wrap{max-width:820px;margin:auto}h1{font-size:24px;margin-bottom:4px}.sub{color:var(--mut);margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
-.row{display:flex;gap:12px;align-items:baseline}.row .st{font-size:18px}.row .nm{width:110px;font-weight:700;color:var(--acc)}
-.row .ph{flex:1}.row .am{color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-h2{font-size:17px;margin:22px 0 8px;border-left:4px solid var(--warn);padding-left:10px}
-.act{display:flex;gap:10px;margin:8px 0}.act .n{color:var(--warn);font-weight:700}
-.note{color:var(--mut);font-size:12.5px;margin-top:20px}a{color:var(--ok)}</style></head><body><div class="wrap">
-<h1>🧠 Директор МАСТОЛ — 16.12.2026</h1>
-<div class="sub">Сводка по всем агентам · только чтение · подробные отчёты — на дашборде «Центр управления ИИ-агентами»</div>
-<div class="card"><div class="row"><span class="st">✅</span><span class="nm">Финансы</span><span class="ph">последний точный день 15.12: Ozon 21 537 ₽, WB по списаниям -13 149 ₽; РНП WB за 15.12 расчётно 16 183 ₽</span><span class="am">8 389 ₽</span></div><div class="row"><span class="st">⚠️</span><span class="nm">Реклама</span><span class="ph">слив 17 780 ₽/7 дн (без заказов 8 578, сверх ДРР 9 202), ДРР 7.6%</span><span class="am">17 780 ₽</span></div><div class="row"><span class="st">⚠️</span><span class="nm">Остатки</span><span class="ph">красная зона 24 поз. (14 в нуле), WB 6 729 / Ozon 1 111 шт</span><span class="am">0</span></div><div class="row"><span class="st">⚠️</span><span class="nm">Логист</span><span class="ph">к отгрузке 42 поз., 1 288 шт</span><span class="am">0</span></div><div class="row"><span class="st">✅</span><span class="nm">Габариты</span><span class="ph">новых замеров склада нет, удержаний 0 ₽</span><span class="am">0</span></div><div class="row"><span class="st">⚠️</span><span class="nm">Потеряшки</span><span class="ph">🔴 6 на 27 998 ₽, 🟠 4 на 18 201 ₽ — претензии готовы</span><span class="am">27 998 ₽</span></div><div class="row"><span class="st">✅</span><span class="nm">Отзывы</span><span class="ph">без ответа 0, за 7 дн 26 шт, средняя 4.69</span><span class="am">0</span></div><div class="row"><span class="st">⚠️</span><span class="nm">Конкуренты</span><span class="ph">свежий замер не удался (антибот WB), данные за 2026-12-06</span><span class="am">0</span></div></div>
-<h2>Решить сегодня</h2><div class="card"><div class="act"><span class="n">1.</span><span>Отгрузить план поставки: 42 поз., 1 288 шт (первый — Боди Черный XL) <b style="color:var(--warn)">113 522 ₽</b></span></div><div class="act"><span class="n">2.</span><span>Отправить 6 претензий маркетплейсам — вернуть 27 998 ₽ (тексты в отчёте) <b style="color:var(--warn)">27 998 ₽</b></span></div><div class="act"><span class="n">3.</span><span>Остановить слив рекламы: 9 арт. без заказов на 8 578 ₽, 7 сверх ДРР на 9 202 ₽ /7 дн <b style="color:var(--warn)">17 780 ₽</b></span></div><div class="act"><span class="n">4.</span><span>14 артикулов в нуле — срочный догруз, продажи остановлены <b style="color:var(--warn)">14 000 ₽</b></span></div><div class="act"><span class="n">5.</span><span>Разобрать убыточные артикулы (Боди Черный XXL и др.) — минус 11 916 ₽ <b style="color:var(--warn)">11 916 ₽</b></span></div></div>
-<div class="note">Сформировано 16.12.2026 13:29 · падение отдельного агента не останавливает остальных (статус ❌ = нет данных)</div>
-</div></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Потерянные товары — отчёт</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1d1d1f;background:#f6f7f9}
+h1{margin:0 0 4px} .sub{color:#666;margin-bottom:20px}
+.total{background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:24px;box-shadow:0 1px 3px #0001}
+.total b{font-size:34px;display:block;margin-top:4px}
+h2{margin:28px 0 4px} .hint{color:#666;margin:0 0 12px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;margin:10px 0;box-shadow:0 1px 3px #0001}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.amt{font-weight:700;font-size:18px;white-space:nowrap} .meta{color:#555;font-size:14px;margin:4px 0}
+.why{margin:8px 0;font-size:14px}
+details{margin-top:8px} pre{white-space:pre-wrap;background:#f3f4f6;padding:12px;border-radius:8px;font-size:13px}
+button,a.btn{border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button{background:#005bff;color:#fff} a.btn{background:#eef0f3;color:#1d1d1f}
+button.done{background:#1a9e4b}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef0f3;margin-right:6px}
+.empty{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#555}
+</style></head><body><div style='background:#fff4e5;border-left:4px solid #d80;padding:12px;margin:12px 0'>⚠️ <b>Ozon не проверен.</b> 19.12 API Ozon (возвраты) недоступен из дата-центра (обрыв соединения, пятый день). Данные ниже — только <b>Wildberries</b>, свежие. По Ozon последний замер от 14.12 — см. потеряшки_2026-12-14.html.</div>
+<h1>Потерянные товары</h1>
+<div class="sub">Отчёт от 19.12.2026 13:07. Агент только читает данные — в кабинетах ничего не изменено.</div>
+<div class="total">Маркетплейсы, вероятно, должны вам<b>0 ₽</b>
+<span class="meta">0 явных потерь. Плюс спорные случаи (утилизация без вашего решения и т.п.): 2 шт на 12 000 ₽. Под наблюдением: 0.<br>
+Сумма — оценка по цене продажи; точную сумму компенсации определит маркетплейс.</span></div>
+<h2>🟠 Спорные — запросить объяснение · 2 шт · 12 000 ₽</h2><p class='hint'>Товар утилизирован или пропал без понятной причины. Если вы не давали согласия — отправляйте претензию.</p><div class="card"><div class="row"><div>
+<span class="tag">WB</span><span class="tag">МАСТОЛ WB</span>
+<b>Боди Черный</b> · L
+<div class="meta">Боди</div>
+<div class="meta">№ ex.i5ba069b80384fb8c7b751a18c4fd6632.0.0 · 09.10.2026 · статус: Отменён</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Заказ отменён через 2 дн., но в финотчёте нет ни возврата товара на склад, ни компенсации</div>
+<button onclick="cp('c1_0',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.wildberries.ru/service-desk/appeals" target="_blank">Открыть поддержку WB ↗</a>
+<details><summary>Текст претензии</summary><pre id="c1_0">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ни на склад WB, ни ко мне.
+
+Номер заказа (srid): ex.i5ba069b80384fb8c7b751a18c4fd6632.0.0
+Артикул продавца: Боди Черный, артикул WB: 500356979, размер: L, кол-во: 1 шт.
+Дата заказа: 09.10.2026.
+Склад отгрузки: Склад WB РФ. Отмена: да, 12.10.2026.
+По данным отчёта реализации по этому заказу нет ни продажи, ни возврата товара на склад, ни компенсации.
+Прошу найти товар и вернуть его на остаток либо компенсировать его стоимость — 6 000 ₽ — согласно оферте.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет WB → Обращения → Создать обращение → «Возвраты» / «Утерянный товар»</div></details></div><div class="card"><div class="row"><div>
+<span class="tag">WB</span><span class="tag">МАСТОЛ WB</span>
+<b>Боди Бежевый</b> · L
+<div class="meta">Боди</div>
+<div class="meta">№ eb0.iddbe2f5f7f8ad312ec3193fcadb41203.0.0 · 07.10.2026 · статус: Отменён</div>
+</div><div class="amt">6 000 ₽</div></div>
+<div class="why">Заказ отменён через 17 дн., но в финотчёте нет ни возврата товара на склад, ни компенсации</div>
+<button onclick="cp('c1_1',this)">📋 Скопировать претензию</button>
+<a class="btn" href="https://seller.wildberries.ru/service-desk/appeals" target="_blank">Открыть поддержку WB ↗</a>
+<details><summary>Текст претензии</summary><pre id="c1_1">Здравствуйте! Прошу провести проверку и выплатить компенсацию за товар, который не вернулся ни на склад WB, ни ко мне.
+
+Номер заказа (srid): eb0.iddbe2f5f7f8ad312ec3193fcadb41203.0.0
+Артикул продавца: Боди Бежевый, артикул WB: 500356978, размер: L, кол-во: 1 шт.
+Дата заказа: 07.10.2026.
+Склад отгрузки: Склад WB РФ. Отмена: да, 25.10.2026.
+По данным отчёта реализации по этому заказу нет ни продажи, ни возврата товара на склад, ни компенсации.
+Прошу найти товар и вернуть его на остаток либо компенсировать его стоимость — 6 000 ₽ — согласно оферте.
+
+Спасибо!</pre>
+<div class="meta">Куда: Кабинет WB → Обращения → Создать обращение → «Возвраты» / «Утерянный товар»</div></details></div><script>
+function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{
+b.textContent='✅ Скопировано — вставьте в обращение';b.classList.add('done')})}
+</script></body></html>

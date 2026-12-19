@@ -1,50 +1,51 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Где реклама WB сливает деньги</title>
+<title>Сверка с финансистом · 07–13.12.2026</title>
 <style>
-:root{--bg:#fafaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:#e6e4dd;--acc:#cb11ab;--bad:#d8343b;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#141416;--fg:#f2f2f2;--mut:#9a9aa2;--line:#2c2c31;--card:#1c1c20}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.k{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.big{font-size:64px;font-weight:800;color:var(--bad);line-height:1.05;margin:6px 0}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.tile{flex:1 1 160px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.tile b{display:block;font-size:22px}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 2px}
-.sub{color:var(--mut);margin:0 0 12px}
-ol{padding-left:20px}li{margin:6px 0}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--mut);font-weight:600;font-size:12px}td:nth-child(3){white-space:normal;max-width:260px}
-a{color:var(--acc)}.empty{color:var(--mut)}
-.mg{margin:10px 0}.mh{font-weight:600;font-size:13px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:13px}
-footer{color:var(--mut);font-size:12px;margin-top:40px}
-</style></head><body><main>
-<div class="hero">
-<h1>Где реклама Wildberries сливает деньги</h1>
-<div class="k">Период 2026-11-27 — 2026-12-10 · 29 кампаний · 34 артикулов</div>
-<div class="big">49 394 ₽</div>
-<div class="k">слито за период — 34% рекламного бюджета</div>
-<div class="row">
-<div class="tile"><span class="k">Расход на рекламу</span><b>145 681 ₽</b></div>
-<div class="tile"><span class="k">Заказы с рекламы</span><b>1 591 613 ₽</b></div>
-<div class="tile"><span class="k">ДРР общий</span><b>9.2%</b></div>
-<div class="tile"><span class="k">Без заказов</span><b>11 920 ₽</b></div>
-<div class="tile"><span class="k">Переплата сверх ДРР 15%</span><b>37 474 ₽</b></div>
-<div class="tile"><span class="k">Запросы без заказов*</span><b>0 ₽</b></div>
-</div></div>
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f6f8;color:#1a1d21;margin:0;padding:16px;max-width:860px;margin:0 auto}
+h1{font-size:22px;margin:8px 0 2px}h2{font-size:18px;margin:26px 0 8px}
+.sub{color:#667;font-size:14px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:14px;margin-bottom:8px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #eee}
+th{background:#eef2f5;text-align:right;font-size:12px;color:#556}td:first-child,th:first-child{text-align:left}
+.ok{color:#0a8a3a;font-weight:600}.bad{color:#d33;font-weight:600}.warn{color:#c77d00;font-weight:600}
+.card{background:#fff;border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:15px;line-height:1.5}
+.green{border-left:5px solid #0a8a3a}.red{border-left:5px solid #d33}.yellow{border-left:5px solid #c77d00}
+</style></head><body>
+<h1>Сверка отчётов финансиста с данными API</h1>
+<div class="sub">Неделя 07.12–13.12.2026 · WB и Ozon · сверено 14.12.2026 с нашими данными из API маркетплейсов (УСН 7% + НДС 5%)</div>
 
-<h2>Что сделать в первую очередь</h2><ol><li>Остановить или переделать рекламу у <b>7</b> артикулов, которые тратят деньги без заказов (−11 920 ₽). Сначала проверьте карточку: фото, цену, отзывы, остатки.</li><li>Снизить ставки у <b>13</b> артикулов с ДРР выше 15% — переплата 37 474 ₽.</li></ol>
+<h2>Wildberries — сходится, расхождения объяснимы ✅</h2>
+<table><tr><th>Метрика</th><th>Финансист</th><th>Наши API</th><th>Δ</th><th>Комментарий</th></tr>
+<tr><td>Продано, шт (нетто)</td><td>185−17=168</td><td>168</td><td class="ok">0</td><td class="ok">точно</td></tr>
+<tr><td>Выручка (нетто возвратов)</td><td>537 452−55 114=482 338</td><td>482 338</td><td class="ok">0</td><td class="ok">точно до рубля</td></tr>
+<tr><td>Комиссия + эквайринг</td><td>34 961+18 579=53 540</td><td>53 540</td><td class="ok">0</td><td class="ok">точно до рубля</td></tr>
+<tr><td>Логистика</td><td>67 414 (+80 приёмка отдельно)</td><td>67 494</td><td class="ok">80</td><td>у нас платная приёмка внутри логистики</td></tr>
+<tr><td>Хранение</td><td>3 202</td><td>3 202</td><td class="ok">0</td><td class="ok">точно</td></tr>
+<tr><td>Реклама</td><td>71 833</td><td>71 378</td><td class="warn">455</td><td>незначительно</td></tr>
+<tr><td>Себестоимость</td><td>160 260</td><td>154 250</td><td class="warn">6 010</td><td>у финансиста свои цены закупки на части SKU</td></tr>
+<tr><td>Налог УСН 7%</td><td>32 156</td><td>32 156</td><td class="ok">0</td><td class="ok">точно до рубля</td></tr>
+<tr><td>НДС 5%</td><td class="bad">не вычтен</td><td>22 968</td><td class="bad">22 968</td><td>главное расхождение</td></tr>
+<tr><td><b>Прибыль</b></td><td><b>93 852</b></td><td><b>77 349</b></td><td class="warn">16 503</td><td>= НДС 22 968 − себест. 6 010 − реклама 455 − приёмка 80</td></tr>
+</table>
+<div class="card yellow"><b>Вывод WB:</b> данные финансиста совпадают с API почти до рубля. Единственное существенное отличие — <b>в отчёте финансиста не вычтен НДС 5% (22 968 ₽)</b>. Если вы платите НДС (мы на УСН 7% + НДС 5%), реальная прибыль WB за неделю ≈ 77 349 ₽, а не 93 852 ₽. Вопрос финансисту: почему НДС не учтён — осознанно (показывает «до НДС») или упущение?</div>
 
-<section><h2>1. Артикулы: расход есть, заказов нет</h2><p class='sub'>Весь расход здесь — слив.</p><div class="tw"><table><thead><tr><th>Кампания</th><th>Артикул</th><th>Товар</th><th>Показы</th><th>Клики</th><th>Расход</th></tr></thead><tbody><tr><td>Кампания от 30.11.2026</td><td><a href="https://www.wildberries.ru/catalog/164744600/detail.aspx" target="_blank">164744600</a></td><td></td><td>14785</td><td>204</td><td>7 005 ₽</td></tr><tr><td>Кампания от 30.11.2026</td><td><a href="https://www.wildberries.ru/catalog/149535583/detail.aspx" target="_blank">149535583</a></td><td></td><td>8835</td><td>124</td><td>4 024 ₽</td></tr><tr><td>198705639 ★ Штатив для съемки</td><td><a href="https://www.wildberries.ru/catalog/198705639/detail.aspx" target="_blank">198705639</a></td><td></td><td>4489</td><td>83</td><td>885 ₽</td></tr><tr><td>189426105 ★ Стул полки</td><td><a href="https://www.wildberries.ru/catalog/189426105/detail.aspx" target="_blank">189426105</a></td><td></td><td>11</td><td>0</td><td>3 ₽</td></tr><tr><td>189425151 /МГ Комбо черный кожа РП</td><td><a href="https://www.wildberries.ru/catalog/189425151/detail.aspx" target="_blank">189425151</a></td><td></td><td>8</td><td>0</td><td>2 ₽</td></tr><tr><td>858983330 Полки Свелый леопард (130-&gt;300-&gt;350-&gt;370 руб) 13.10</td><td><a href="https://www.wildberries.ru/catalog/858983330/detail.aspx" target="_blank">858983330</a></td><td></td><td>2</td><td>0</td><td>1 ₽</td></tr><tr><td>1152582759 Полки NEW (350 -&gt; 370) 13.10</td><td><a href="https://www.wildberries.ru/catalog/1152582759/detail.aspx" target="_blank">1152582759</a></td><td></td><td>2</td><td>0</td><td>1 ₽</td></tr></tbody></table></div></section>
-<section><h2>2. Артикулы с ДРР выше 15%</h2><p class='sub'>Слив = расход минус то, что было бы при целевом ДРР.</p><div class="tw"><table><thead><tr><th>Кампания</th><th>Артикул</th><th>Товар</th><th>Расход</th><th>Заказы, ₽</th><th>ДРР</th><th>Переплата</th></tr></thead><tbody><tr><td>276246886 - Хаки Точный топ тест до 13.12</td><td><a href="https://www.wildberries.ru/catalog/276246886/detail.aspx" target="_blank">276246886</a></td><td></td><td>11 166 ₽</td><td>13 112 ₽</td><td>85%</td><td><b>9 199 ₽</b></td></tr><tr><td>276246884 /Слинг серый Поиск</td><td><a href="https://www.wildberries.ru/catalog/276246884/detail.aspx" target="_blank">276246884</a></td><td></td><td>15 554 ₽</td><td>68 838 ₽</td><td>23%</td><td><b>5 229 ₽</b></td></tr><tr><td>Кампания ИИ от 08.12.2026</td><td><a href="https://www.wildberries.ru/catalog/858983329/detail.aspx" target="_blank">858983329</a></td><td></td><td>5 469 ₽</td><td>6 556 ₽</td><td>83%</td><td><b>4 486 ₽</b></td></tr><tr><td>276244011 /МГ Слинг белый РП (400-&gt;350 -&gt; 370) 02.10</td><td><a href="https://www.wildberries.ru/catalog/276244011/detail.aspx" target="_blank">276244011</a></td><td></td><td>9 452 ₽</td><td>36 058 ₽</td><td>26%</td><td><b>4 044 ₽</b></td></tr><tr><td>276246886 полки вкл ставка тест (350 -&gt;326-&gt;340-&gt;360 топ1) 13.10</td><td><a href="https://www.wildberries.ru/catalog/276246886/detail.aspx" target="_blank">276246886</a></td><td></td><td>4 157 ₽</td><td>9 834 ₽</td><td>42%</td><td><b>2 682 ₽</b></td></tr><tr><td>272558310 /МГ Слинг леопард РП (повыш 09.10, 13.10)</td><td><a href="https://www.wildberries.ru/catalog/272558310/detail.aspx" target="_blank">272558310</a></td><td></td><td>7 057 ₽</td><td>29 502 ₽</td><td>24%</td><td><b>2 631 ₽</b></td></tr><tr><td>276246884 /Слинг серый полки</td><td><a href="https://www.wildberries.ru/catalog/276246884/detail.aspx" target="_blank">276246884</a></td><td></td><td>3 415 ₽</td><td>6 556 ₽</td><td>52%</td><td><b>2 432 ₽</b></td></tr><tr><td>727287780 Халат полки фиолетовый</td><td><a href="https://www.wildberries.ru/catalog/727287780/detail.aspx" target="_blank">727287780</a></td><td></td><td>4 975 ₽</td><td>21 000 ₽</td><td>24%</td><td><b>1 825 ₽</b></td></tr><tr><td>727299565 Халат поиск радуга</td><td><a href="https://www.wildberries.ru/catalog/727299565/detail.aspx" target="_blank">727299565</a></td><td></td><td>2 253 ₽</td><td>4 200 ₽</td><td>54%</td><td><b>1 623 ₽</b></td></tr><tr><td>198705639 - Штатив ИИ тест</td><td><a href="https://www.wildberries.ru/catalog/198705639/detail.aspx" target="_blank">198705639</a></td><td></td><td>2 402 ₽</td><td>7 200 ₽</td><td>33%</td><td><b>1 322 ₽</b></td></tr><tr><td>276244011 Белый фикс</td><td><a href="https://www.wildberries.ru/catalog/276244011/detail.aspx" target="_blank">276244011</a></td><td></td><td>25 826 ₽</td><td>167 197 ₽</td><td>15%</td><td><b>747 ₽</b></td></tr><tr><td>727299565 Халат полки радуга</td><td><a href="https://www.wildberries.ru/catalog/727299565/detail.aspx" target="_blank">727299565</a></td><td></td><td>3 785 ₽</td><td>21 001 ₽</td><td>18%</td><td><b>635 ₽</b></td></tr><tr><td>858983329 CPC ТЕСТ Оранжевый ставка за первое место 01.10 -&gt; 20 р</td><td><a href="https://www.wildberries.ru/catalog/858983329/detail.aspx" target="_blank">858983329</a></td><td></td><td>1 604 ₽</td><td>6 556 ₽</td><td>24%</td><td><b>620 ₽</b></td></tr></tbody></table></div></section>
-<section><h2>3. Поисковые запросы, которые едят бюджет без заказов</h2><p class='sub'>Кандидаты в минус-фразы.</p><p class=empty>Таких кластеров нет (или кластеры недоступны для этих кампаний).</p></section>
-<section><h2>4. Показывают, но не кликают (CTR < порога)</h2><p class='sub'>Проблема в обложке или цене, а не в ставке.</p><p class=empty>Нет кластеров с низким CTR.</p></section>
-<section><h2>Минус-фразы — готовый список</h2><p class='sub'>Скопируйте в кабинет: Продвижение → кампания → Кластеры → Исключить.</p><p class=empty>Нечего исключать.</p></section>
-<footer>* Расход на поисковые запросы без заказов у артикулов, которые в целом продают (сверх переплаты по ДРР, без двойного счёта).<br>Отчёт построен по API «Продвижение» Wildberries, только чтение — в кабинете ничего не менялось.
-Заказы — по данным рекламной статистики WB (заказанные, не выкупленные).</footer>
-</main></body></html>
+<h2>Ozon — НЕ сходится, ошибка в файле финансиста ❌</h2>
+<table><tr><th>Метрика</th><th>Финансист</th><th>Наши API</th><th>Δ</th><th>Комментарий</th></tr>
+<tr><td>Продано, шт (нетто)</td><td>151−18=133</td><td>132</td><td class="ok">1</td><td class="ok">сходится</td></tr>
+<tr><td>Выручка (нетто возвратов)</td><td>304 073−40 779=263 294</td><td>263 034</td><td class="ok">260</td><td class="ok">сходится</td></tr>
+<tr><td>Комиссия МП</td><td class="bad">−71 554</td><td>—</td><td class="bad">ошибка</td><td>комиссия не может быть отрицательной!</td></tr>
+<tr><td>Эквайринг</td><td>3 913</td><td>3 913</td><td class="ok">0</td><td class="ok">точно</td></tr>
+<tr><td>Логистика</td><td>35 428</td><td>46 342</td><td class="warn">10 914</td><td>часть логистики ушла у финансиста в «прочие» (11 278 против наших 848)</td></tr>
+<tr><td>Реклама</td><td>41 396</td><td>41 326</td><td class="ok">70</td><td class="ok">сходится</td></tr>
+<tr><td>Налог УСН 7%</td><td>17 553</td><td>17 536</td><td class="ok">17</td><td class="ok">сходится</td></tr>
+<tr><td>НДС 5%</td><td class="bad">не вычтен</td><td>12 525</td><td class="bad">12 525</td><td>тот же вопрос, что по WB</td></tr>
+<tr><td><b>Прибыль</b></td><td class="bad"><b>134 410</b></td><td><b>54 214</b></td><td class="bad">80 196</td><td>завышение из-за минусовой комиссии</td></tr>
+</table>
+<div class="card red"><b>Вывод Ozon:</b> прибыль 134 410 ₽ в отчёте финансиста <b>недостижима</b>: она получается потому, что комиссия стоит со знаком минус (−71 554 ₽) и в его формуле прибавляется к прибыли вместо вычитания. У Ozon комиссия уже вычтена из начислений на стороне маркетплейса — брать её из выгрузки так, как сделал финансист, нельзя. Наша цифра по API: <b>54 214 ₽</b>. Проверка его формулы: 304 073 − 40 779 − 90 870 + 71 554 − 35 428 − 3 913 − 41 396 − 11 278 − 17 553 = 134 410 — ровно его число, ошибка именно в знаке/источнике комиссии.</div>
+
+<div class="card green"><b>Что сказать финансисту:</b><br>
+1) WB сходится до рубля — но в обоих отчётах не вычтен НДС 5%: по WB это 22 968 ₽, по Ozon 12 525 ₽.<br>
+2) В отчёте Ozon сломана колонка «Комиссия МП»: она отрицательная (−71 554 ₽) и увеличивает прибыль — нужно пересобрать выгрузку или считать комиссию от фактических начислений.<br>
+3) Итог недели по нашим данным (API): <b>прибыль 131 563 ₽</b> (WB 77 349 + Ozon 54 214) при выручке 745 372 ₽. У финансиста: 228 262 ₽ — завышено на ~97 тыс.</div>
+</body></html>

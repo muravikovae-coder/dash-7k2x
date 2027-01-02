@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Сверка акта WB №1026370 от 31.10.2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f6f4ef;color:#24211c;margin:0;padding:24px;font-size:17px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:#6b6558;margin-bottom:20px}
+.card{background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 4px rgba(60,50,30,.08)}
+.verdict{background:#e9f6ee;border:2px solid #2e7d4f}
+.verdict h2{color:#1d5c3d;margin:0 0 8px;font-size:22px}
+.warn{background:#fdf6e7;border:2px solid #d9a441}
+.warn h2{color:#8a5b12;margin:0 0 8px;font-size:20px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{text-align:left;color:#6b6558;font-weight:600;padding:6px 8px;border-bottom:2px solid #e5dfd2}
+td{padding:6px 8px;border-bottom:1px solid #efe9db}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:20px;font-weight:700}
+.formula{background:#f3efe6;border-radius:10px;padding:14px 16px;font-size:18px;margin-top:10px}
+.ok{color:#1d5c3d;font-weight:700}
+details summary{cursor:pointer;font-weight:600;color:#1d5c3d;padding:6px 0}
+</style></head><body><div class="wrap">
+<h1>Сверка акта WB №1026370 от 31.10.2026</h1>
+<div class="sub">Период акта: 01.01.2026 – 31.10.2026 · РВБ ↔ Муравиков В.В. · проверено 10.12.2026</div>
+
+<div class="card verdict">
+<h2>✔ Арифметика акта сошлась до копейки — расхождений в самом акте нет</h2>
+<p>Распознано <b>676 строк</b> оборотов. Проверки:</p>
+<p>• Сумма строк по дебету <b>35 674 538,04 ₽</b> = обороту дебета в акте <span class="ok">✓</span><br>
+• Сумма строк по кредиту <b>35 601 684,24 ₽</b> = обороту кредита в акте <span class="ok">✓</span><br>
+• Сальдо: <b>1 321 808,00 + 35 601 684,24 − 35 674 538,04 = 1 248 954,20 ₽</b> = сальдо конечное в акте <span class="ok">✓</span></p>
+<div class="formula">На 31.10.2026 Wildberries должна вам <span class="big">1 248 954,20 ₽</span> — это сходится с актом.</div>
+</div>
+
+<div class="card verdict">
+<h2>✔ Точечная сверка с API Wildberries (неделя 07–13.09.2026)</h2>
+<p>Глубокая история через API доступна. Контрольная неделя:</p>
+<p>• Начисление за товар: акт <b>303 406,00 ₽</b> vs по API <b>303 300,99 ₽</b> — разница <b>105,01 ₽ (0,03 %)</b><br>
+• Удержания (логистика + хранение): акт <b>73 341,75 ₽</b> vs по API <b>73 345,00 ₽</b> — разница <b>3,25 ₽ (0,004 %)</b><br>
+• Выплата за ту неделю 15.10: акт <b>182 282,85 ₽</b> — копейка в копейку равна расчёту «начислено − все удержания» по API <span class="ok">✓</span></p>
+<p>Разницы в пределах округления документооборота РВБ — это не расхождения, а особенность агрегации.</p>
+</div>
+
+<div class="card warn">
+<h2>⚠ Что проверить перед подписью (это API не проверяет)</h2>
+<p><b>40 выплат на 24 582 441,44 ₽</b> — сверьте с банковской выпиской: каждая сумма из акта должна совпасть с реальным поступлением на счёт. Полный список ниже.</p>
+</div>
+
+<div class="card">
+<h2>Состав оборотов акта</h2>
+<table><tr><th>Тип документа</th><th class="num">Строк</th><th class="num">Дебет</th><th class="num">Кредит</th></tr>
+<tr><td>Операция</td><td class='num'>68</td><td class='num'>644 299,20 ₽</td><td class='num'>154 695,69 ₽</td></tr><tr><td>Отчет комитенту</td><td class='num'>46</td><td class='num'>5 285 770,79 ₽</td><td class='num'>0,00 ₽</td></tr><tr><td>Отчет о розничных продажах</td><td class='num'>46</td><td class='num'>0,00 ₽</td><td class='num'>33 931 163,63 ₽</td></tr><tr><td>Поступление</td><td class='num'>167</td><td class='num'>573 607,66 ₽</td><td class='num'>1 515 824,92 ₽</td></tr><tr><td>Реализация</td><td class='num'>309</td><td class='num'>4 588 418,95 ₽</td><td class='num'>0,00 ₽</td></tr><tr><td>Списание с расчетного счета</td><td class='num'>40</td><td class='num'>24 582 441,44 ₽</td><td class='num'>0,00 ₽</td></tr>
+<tr><td><b>Итого</b></td><td class="num"><b>676</b></td><td class="num"><b>35 674 538,04 ₽</b></td><td class="num"><b>35 601 684,24 ₽</b></td></tr></table>
+</div>
+
+<div class="card"><details><summary>40 выплат со счёта WB (24 582 441,44 ₽) — для сверки с банком</summary>
+<table><tr><th>Дата</th><th>Документ</th><th class="num">Сумма</th></tr><tr><td>13.01.2026</td><td>№ 286921523</td><td class='num'>651 313,88 ₽</td></tr><tr><td>15.01.2026</td><td>№ 287425115</td><td class='num'>532 360,86 ₽</td></tr><tr><td>19.01.2026</td><td>№ 287980798</td><td class='num'>325 460,43 ₽</td></tr><tr><td>26.01.2026</td><td>№ 289193393</td><td class='num'>422 781,16 ₽</td></tr><tr><td>02.02.2026</td><td>№ 290575266</td><td class='num'>823 672,23 ₽</td></tr><tr><td>09.02.2026</td><td>№ 292026956</td><td class='num'>811 759,65 ₽</td></tr><tr><td>16.02.2026</td><td>№ 293436643</td><td class='num'>625 298,78 ₽</td></tr><tr><td>24.02.2026</td><td>№ 294962484</td><td class='num'>610 557,64 ₽</td></tr><tr><td>27.02.2026</td><td>№ 295700355</td><td class='num'>883 088,23 ₽</td></tr><tr><td>10.03.2026</td><td>№ 297699549</td><td class='num'>951 756,63 ₽</td></tr><tr><td>16.03.2026</td><td>№ 299028406</td><td class='num'>666 015,33 ₽</td></tr><tr><td>23.03.2026</td><td>№ 300107656</td><td class='num'>685 494,64 ₽</td></tr><tr><td>09.04.2026</td><td>№ 303282999</td><td class='num'>860 600,14 ₽</td></tr><tr><td>17.04.2026</td><td>№ 304711273</td><td class='num'>661 528,05 ₽</td></tr><tr><td>30.04.2026</td><td>№ 307038317</td><td class='num'>668 416,95 ₽</td></tr><tr><td>04.05.2026</td><td>№ 307405329</td><td class='num'>611 713,08 ₽</td></tr><tr><td>12.05.2026</td><td>№ 308975780</td><td class='num'>562 409,63 ₽</td></tr><tr><td>15.05.2026</td><td>№ 309885379</td><td class='num'>496 571,74 ₽</td></tr><tr><td>21.05.2026</td><td>№ 310949058</td><td class='num'>663 779,96 ₽</td></tr><tr><td>29.05.2026</td><td>№ 312148584</td><td class='num'>814 482,85 ₽</td></tr><tr><td>08.06.2026</td><td>№ 313767363</td><td class='num'>718 174,33 ₽</td></tr><tr><td>15.06.2026</td><td>№ 315324686</td><td class='num'>759 165,55 ₽</td></tr><tr><td>19.06.2026</td><td>№ 316347936</td><td class='num'>736 316,78 ₽</td></tr><tr><td>29.06.2026</td><td>№ 317838221</td><td class='num'>746 554,86 ₽</td></tr><tr><td>02.07.2026</td><td>№ 318641420</td><td class='num'>942 037,48 ₽</td></tr><tr><td>09.07.2026</td><td>№ 319984060</td><td class='num'>1 005 659,20 ₽</td></tr><tr><td>20.07.2026</td><td>№ 322206645</td><td class='num'>1 022 870,17 ₽</td></tr><tr><td>27.07.2026</td><td>№ 323288891</td><td class='num'>671 654,62 ₽</td></tr><tr><td>03.08.2026</td><td>№ 324401717</td><td class='num'>707 800,57 ₽</td></tr><tr><td>13.08.2026</td><td>№ 326251698</td><td class='num'>710 657,56 ₽</td></tr><tr><td>19.08.2026</td><td>№ 327144919</td><td class='num'>687 697,75 ₽</td></tr><tr><td>03.09.2026</td><td>№ 329568726</td><td class='num'>270 829,83 ₽</td></tr><tr><td>07.09.2026</td><td>№ 330076861</td><td class='num'>385 760,43 ₽</td></tr><tr><td>16.09.2026</td><td>№ 331822293</td><td class='num'>240 379,95 ₽</td></tr><tr><td>18.09.2026</td><td>№ 332306607</td><td class='num'>321 275,53 ₽</td></tr><tr><td>28.09.2026</td><td>№ 333883493</td><td class='num'>285 859,29 ₽</td></tr><tr><td>05.10.2026</td><td>№ 335222841</td><td class='num'>268 019,09 ₽</td></tr><tr><td>15.10.2026</td><td>№ 337202411</td><td class='num'>182 282,85 ₽</td></tr><tr><td>16.10.2026</td><td>№ 337328528</td><td class='num'>238 006,79 ₽</td></tr><tr><td>27.10.2026</td><td>№ 9106233889134967676</td><td class='num'>352 376,95 ₽</td></tr></table></details></div>
+
+<div class="card"><details><summary>46 еженедельных начислений за товар (33 931 163,63 ₽)</summary>
+<table><tr><th>Дата отчёта</th><th>Документ</th><th class="num">Сумма</th></tr><tr><td>04.01.2026</td><td>№ 22700</td><td class='num'>246 103,77 ₽</td></tr><tr><td>11.01.2026</td><td>№ 265802</td><td class='num'>615 194,54 ₽</td></tr><tr><td>18.01.2026</td><td>№ 526196</td><td class='num'>1 043 045,46 ₽</td></tr><tr><td>25.01.2026</td><td>№ 791033</td><td class='num'>992 466,22 ₽</td></tr><tr><td>01.02.2026</td><td>№ 1055494</td><td class='num'>797 881,22 ₽</td></tr><tr><td>08.02.2026</td><td>№ 1321115</td><td class='num'>836 155,12 ₽</td></tr><tr><td>15.02.2026</td><td>№ 1588065</td><td class='num'>1 104 853,69 ₽</td></tr><tr><td>22.02.2026</td><td>№ 1855743</td><td class='num'>1 173 791,64 ₽</td></tr><tr><td>01.03.2026</td><td>№ 2121395</td><td class='num'>896 638,37 ₽</td></tr><tr><td>08.03.2026</td><td>№ 2389965</td><td class='num'>1 035 941,17 ₽</td></tr><tr><td>15.03.2026</td><td>№ 2656726</td><td class='num'>1 160 334,07 ₽</td></tr><tr><td>22.03.2026</td><td>№ 2912647</td><td class='num'>906 577,52 ₽</td></tr><tr><td>29.03.2026</td><td>№ 3187816</td><td class='num'>880 182,00 ₽</td></tr><tr><td>05.04.2026</td><td>№ 3453108</td><td class='num'>761 468,06 ₽</td></tr><tr><td>19.04.2026</td><td>№ 3766707</td><td class='num'>684 125,53 ₽</td></tr><tr><td>26.04.2026</td><td>№ 4043929</td><td class='num'>901 281,16 ₽</td></tr><tr><td>30.04.2026</td><td>№ 6232215</td><td class='num'>750 952,20 ₽</td></tr><tr><td>03.05.2026</td><td>№ 4289747</td><td class='num'>1 113 987,07 ₽</td></tr><tr><td>10.05.2026</td><td>№ 4548697</td><td class='num'>1 011 469,50 ₽</td></tr><tr><td>17.05.2026</td><td>№ 4806748</td><td class='num'>1 055 215,29 ₽</td></tr><tr><td>24.05.2026</td><td>№ 5060897</td><td class='num'>991 623,97 ₽</td></tr><tr><td>31.05.2026</td><td>№ 5321988</td><td class='num'>1 003 274,34 ₽</td></tr><tr><td>07.06.2026</td><td>№ 5565858</td><td class='num'>1 178 034,07 ₽</td></tr><tr><td>14.06.2026</td><td>№ 5834587</td><td class='num'>1 273 370,16 ₽</td></tr><tr><td>21.06.2026</td><td>№ 6306461</td><td class='num'>1 273 658,11 ₽</td></tr><tr><td>28.06.2026</td><td>№ 6570074</td><td class='num'>993 959,82 ₽</td></tr><tr><td>05.07.2026</td><td>№ 7019907</td><td class='num'>946 909,01 ₽</td></tr><tr><td>12.07.2026</td><td>№ 7096575</td><td class='num'>959 942,00 ₽</td></tr><tr><td>19.07.2026</td><td>№ 7351754</td><td class='num'>723 980,89 ₽</td></tr><tr><td>26.07.2026</td><td>№ 7594083</td><td class='num'>446 558,00 ₽</td></tr><tr><td>02.08.2026</td><td>№ 7862994</td><td class='num'>490 360,41 ₽</td></tr><tr><td>09.08.2026</td><td>№ 8108171</td><td class='num'>665 871,00 ₽</td></tr><tr><td>16.08.2026</td><td>№ 8350781</td><td class='num'>551 091,54 ₽</td></tr><tr><td>23.08.2026</td><td>№ 8592302</td><td class='num'>403 204,38 ₽</td></tr><tr><td>30.08.2026</td><td>№ 9408707</td><td class='num'>480 046,69 ₽</td></tr><tr><td>31.08.2026</td><td>№ 8964682</td><td class='num'>50 726,00 ₽</td></tr><tr><td>06.09.2026</td><td>№ 8904262</td><td class='num'>433 104,00 ₽</td></tr><tr><td>13.09.2026</td><td>№ 9303376</td><td class='num'>303 406,00 ₽</td></tr><tr><td>20.09.2026</td><td>№ 9724500</td><td class='num'>335 652,00 ₽</td></tr><tr><td>27.09.2026</td><td>№ 10079978</td><td class='num'>465 994,00 ₽</td></tr><tr><td>30.09.2026</td><td>№ 10263426</td><td class='num'>127 590,00 ₽</td></tr><tr><td>04.10.2026</td><td>№ 10237245</td><td class='num'>312 110,00 ₽</td></tr><tr><td>11.10.2026</td><td>№ 10647441</td><td class='num'>438 578,00 ₽</td></tr><tr><td>18.10.2026</td><td>№ 10885514</td><td class='num'>434 953,00 ₽</td></tr><tr><td>25.10.2026</td><td>№ 11122160</td><td class='num'>354 995,64 ₽</td></tr><tr><td>31.10.2026</td><td>№ 11416833</td><td class='num'>324 507,00 ₽</td></tr></table></details></div>
+
+<div class="card">
+<h2>Итог</h2>
+<p><b>Акт арифметически корректен, точечная сверка с API расхождений не нашла.</b> Подписывать можно после того, как сверите 40 выплат с банковской выпиской (сумма к сумме). Если хотите полную сверку всех 46 недель с API — скажите, запущу в фоне (займёт около часа: WB отдаёт данные не чаще 1 запроса в минуту).</p>
+<p style="color:#6b6558">Акт не подписывался и не отправлялся — проверка только чтением.</p>
+</div>
+</div></body></html>

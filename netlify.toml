@@ -1,0 +1,7 @@
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/push/*"
+  to = "/.netlify/functions/push/:splat"
+  status = 200

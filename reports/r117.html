@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сверка с финансистом · 07–13.12.2026</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f6f8;color:#1a1d21;margin:0;padding:16px;max-width:860px;margin:0 auto}
+h1{font-size:22px;margin:8px 0 2px}h2{font-size:18px;margin:26px 0 8px}
+.sub{color:#667;font-size:14px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:14px;margin-bottom:8px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #eee}
+th{background:#eef2f5;text-align:right;font-size:12px;color:#556}td:first-child,th:first-child{text-align:left}
+.ok{color:#0a8a3a;font-weight:600}.bad{color:#d33;font-weight:600}.warn{color:#c77d00;font-weight:600}
+.card{background:#fff;border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:15px;line-height:1.5}
+.green{border-left:5px solid #0a8a3a}.red{border-left:5px solid #d33}.yellow{border-left:5px solid #c77d00}
+</style></head><body>
+<h1>Сверка отчётов финансиста с данными API</h1>
+<div class="sub">Неделя 07.12–13.12.2026 · WB и Ozon · сверено 14.12.2026 с нашими данными из API маркетплейсов (УСН 7% + НДС 5%)</div>
+
+<h2>Wildberries — сходится, расхождения объяснимы ✅</h2>
+<table><tr><th>Метрика</th><th>Финансист</th><th>Наши API</th><th>Δ</th><th>Комментарий</th></tr>
+<tr><td>Продано, шт (нетто)</td><td>185−17=168</td><td>168</td><td class="ok">0</td><td class="ok">точно</td></tr>
+<tr><td>Выручка (нетто возвратов)</td><td>537 452−55 114=482 338</td><td>482 338</td><td class="ok">0</td><td class="ok">точно до рубля</td></tr>
+<tr><td>Комиссия + эквайринг</td><td>34 961+18 579=53 540</td><td>53 540</td><td class="ok">0</td><td class="ok">точно до рубля</td></tr>
+<tr><td>Логистика</td><td>67 414 (+80 приёмка отдельно)</td><td>67 494</td><td class="ok">80</td><td>у нас платная приёмка внутри логистики</td></tr>
+<tr><td>Хранение</td><td>3 202</td><td>3 202</td><td class="ok">0</td><td class="ok">точно</td></tr>
+<tr><td>Реклама</td><td>71 833</td><td>71 378</td><td class="warn">455</td><td>незначительно</td></tr>
+<tr><td>Себестоимость</td><td>160 260</td><td>154 250</td><td class="warn">6 010</td><td>у финансиста свои цены закупки на части SKU</td></tr>
+<tr><td>Налог УСН 7%</td><td>32 156</td><td>32 156</td><td class="ok">0</td><td class="ok">точно до рубля</td></tr>
+<tr><td>НДС 5%</td><td class="bad">не вычтен</td><td>22 968</td><td class="bad">22 968</td><td>главное расхождение</td></tr>
+<tr><td><b>Прибыль</b></td><td><b>93 852</b></td><td><b>77 349</b></td><td class="warn">16 503</td><td>= НДС 22 968 − себест. 6 010 − реклама 455 − приёмка 80</td></tr>
+</table>
+<div class="card yellow"><b>Вывод WB:</b> данные финансиста совпадают с API почти до рубля. Единственное существенное отличие — <b>в отчёте финансиста не вычтен НДС 5% (22 968 ₽)</b>. Если вы платите НДС (мы на УСН 7% + НДС 5%), реальная прибыль WB за неделю ≈ 77 349 ₽, а не 93 852 ₽. Вопрос финансисту: почему НДС не учтён — осознанно (показывает «до НДС») или упущение?</div>
+
+<h2>Ozon — НЕ сходится, ошибка в файле финансиста ❌</h2>
+<table><tr><th>Метрика</th><th>Финансист</th><th>Наши API</th><th>Δ</th><th>Комментарий</th></tr>
+<tr><td>Продано, шт (нетто)</td><td>151−18=133</td><td>132</td><td class="ok">1</td><td class="ok">сходится</td></tr>
+<tr><td>Выручка (нетто возвратов)</td><td>304 073−40 779=263 294</td><td>263 034</td><td class="ok">260</td><td class="ok">сходится</td></tr>
+<tr><td>Комиссия МП</td><td class="bad">−71 554</td><td>—</td><td class="bad">ошибка</td><td>комиссия не может быть отрицательной!</td></tr>
+<tr><td>Эквайринг</td><td>3 913</td><td>3 913</td><td class="ok">0</td><td class="ok">точно</td></tr>
+<tr><td>Логистика</td><td>35 428</td><td>46 342</td><td class="warn">10 914</td><td>часть логистики ушла у финансиста в «прочие» (11 278 против наших 848)</td></tr>
+<tr><td>Реклама</td><td>41 396</td><td>41 326</td><td class="ok">70</td><td class="ok">сходится</td></tr>
+<tr><td>Налог УСН 7%</td><td>17 553</td><td>17 536</td><td class="ok">17</td><td class="ok">сходится</td></tr>
+<tr><td>НДС 5%</td><td class="bad">не вычтен</td><td>12 525</td><td class="bad">12 525</td><td>тот же вопрос, что по WB</td></tr>
+<tr><td><b>Прибыль</b></td><td class="bad"><b>134 410</b></td><td><b>54 214</b></td><td class="bad">80 196</td><td>завышение из-за минусовой комиссии</td></tr>
+</table>
+<div class="card red"><b>Вывод Ozon:</b> прибыль 134 410 ₽ в отчёте финансиста <b>недостижима</b>: она получается потому, что комиссия стоит со знаком минус (−71 554 ₽) и в его формуле прибавляется к прибыли вместо вычитания. У Ozon комиссия уже вычтена из начислений на стороне маркетплейса — брать её из выгрузки так, как сделал финансист, нельзя. Наша цифра по API: <b>54 214 ₽</b>. Проверка его формулы: 304 073 − 40 779 − 90 870 + 71 554 − 35 428 − 3 913 − 41 396 − 11 278 − 17 553 = 134 410 — ровно его число, ошибка именно в знаке/источнике комиссии.</div>
+
+<div class="card green"><b>Что сказать финансисту:</b><br>
+1) WB сходится до рубля — но в обоих отчётах не вычтен НДС 5%: по WB это 22 968 ₽, по Ozon 12 525 ₽.<br>
+2) В отчёте Ozon сломана колонка «Комиссия МП»: она отрицательная (−71 554 ₽) и увеличивает прибыль — нужно пересобрать выгрузку или считать комиссию от фактических начислений.<br>
+3) Итог недели по нашим данным (API): <b>прибыль 131 563 ₽</b> (WB 77 349 + Ozon 54 214) при выручке 745 372 ₽. У финансиста: 228 262 ₽ — завышено на ~97 тыс.</div>
+</body></html>
